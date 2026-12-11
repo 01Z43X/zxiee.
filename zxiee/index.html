@@ -3,48 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zxiee — Roblox Developer & Game Designer</title>
-  <meta name="description" content="Portofolio zxiee, Roblox Developer. Scripting, building, dan game design.">
+  <title>Zxiee — Roblox Developer &amp; Worldbuilder</title>
+  <meta name="description" content="Portofolio Zxiee, Roblox developer. Luau, level design, UI, dan sistem gameplay.">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; script-src 'self' https://unpkg.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; img-src 'self' data:; connect-src 'none';">
+  <meta name="theme-color" content="#0B0D0C">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'self';">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0D0C'/%3E%3Cpath d='M10 10h12l-12 12h12' fill='none' stroke='%2363E6BE' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
 
-  <!-- Icons -->
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js" defer></script>
-
-  <!-- Protection: load FIRST, before any other script -->
   <script src="js/protection.js"></script>
-
   <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Lompat ke konten</a>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
-      <a href="#home" class="navbar__logo">
-        <span class="navbar__logo-bracket">&lt;</span>RP<span class="navbar__logo-bracket">/&gt;</span>
-      </a>
-      <nav class="navbar__links" id="navLinks">
+      <a href="#home" class="navbar__logo" aria-label="Zxiee, kembali ke beranda">zxiee<span>.</span></a>
+      <nav class="navbar__links" id="navLinks" aria-label="Navigasi utama">
         <a href="#home" class="navbar__link active" data-section="home">Beranda</a>
         <a href="#about" class="navbar__link" data-section="about">Tentang</a>
         <a href="#skills" class="navbar__link" data-section="skills">Skill</a>
         <a href="#projects" class="navbar__link" data-section="projects">Karya</a>
         <a href="#contact" class="navbar__link" data-section="contact">Kontak</a>
       </nav>
-      <div class="navbar__status">
-        <span class="status-dot"></span>
-        <span class="status-text">Online</span>
+      <div class="navbar__tools">
+        <button class="navbar__search" id="paletteOpen" type="button" aria-label="Buka pencarian cepat">
+          <span>Cari</span>
+          <kbd id="paletteKbd">⌘K</kbd>
+        </button>
+        <span class="navbar__status">Terbuka untuk proyek</span>
       </div>
-      <button class="navbar__burger" id="burgerBtn" aria-label="Buka menu">
+      <button class="navbar__burger" id="burgerBtn" aria-label="Buka menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -56,71 +53,124 @@
     <a href="#skills" class="mobile-menu__link" data-section="skills">Skill</a>
     <a href="#projects" class="mobile-menu__link" data-section="projects">Karya</a>
     <a href="#contact" class="mobile-menu__link" data-section="contact">Kontak</a>
+    <div class="mobile-menu__meta">
+      <span>ozkae004@gmail.com</span>
+      <span>Indonesia · GMT+7</span>
+    </div>
   </div>
 
-  <main>
+  <main id="main">
     <section class="viewport-section" id="home">
-      <div class="viewport-grid" aria-hidden="true"></div>
+      <canvas class="hero-canvas" id="scene3d" aria-hidden="true"></canvas>
       <div class="viewport-hud" aria-hidden="true">
-        <div class="hud-corner hud-corner--tl"></div>
-        <div class="hud-corner hud-corner--tr"></div>
-        <div class="hud-corner hud-corner--bl"></div>
-        <div class="hud-corner hud-corner--br"></div>
+        <span class="hud-corner hud-corner--tl"></span>
+        <span class="hud-corner hud-corner--tr"></span>
+        <span class="hud-corner hud-corner--bl"></span>
+        <span class="hud-corner hud-corner--br"></span>
       </div>
-      <img src="images/hero-character.png" alt="Karakter avatar Roblox milik developer" class="hero__character" id="heroCharacter" aria-hidden="true">
-      <div class="hero">
-        <h1 class="hero__title">
-          Hallo Saya<br class="hero__title-break">
-          yang <span class="hero__title-accent">Zxiee.</span>
-        </h1>
-        <p class="hero__subtitle">
-          Zxiee — membangun pengalaman game di Roblox, dari sistem gameplay
-          dengan Luau, level design, hingga UI yang rapi dan terasa hidup.
-        </p>
-        <div class="hero__actions">
-          <a href="#projects" class="btn btn--primary">
-            Lihat Karya
-            <span data-lucide="arrow-down-right"></span>
-          </a>
-          <a href="#contact" class="btn btn--ghost">Hubungi Saya</a>
+
+      <div class="hero-shell">
+        <div class="hero">
+          <p class="hero__kicker">
+            <span>Roblox developer</span>
+            <span>Worldbuilder</span>
+            <span>Luau</span>
+          </p>
+          <h1 class="hero__title">
+            Saya <span class="hero__title-accent">Zxiee.</span><br>
+            Dunia yang <em>bisa dimainkan</em> adalah pekerjaan saya.
+          </h1>
+          <p class="hero__subtitle">
+            Saya membangun pengalaman game di Roblox: sistem gameplay dengan Luau,
+            level design yang punya rasa, dan UI yang rapi di semua device.
+          </p>
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">
+              Lihat karya
+              <span data-lucide="arrow-down-right"></span>
+            </a>
+            <a href="#contact" class="btn btn--ghost">Mulai proyek</a>
+          </div>
+          <ul class="hero__facts">
+            <li><span>Lokasi</span>Indonesia · GMT+7</li>
+            <li><span>Fokus</span>Luau · Level design · UI</li>
+            <li><span>Status</span>Terbuka untuk freelance</li>
+          </ul>
+        </div>
+
+        <div class="hero__stage" aria-hidden="true">
+          <span class="stage-label stage-label--top">WORLD / 001</span>
+          <span class="stage-label stage-label--bottom">REALTIME / WEBGL</span>
+          <span class="stage-hint">Gerakkan kursor</span>
         </div>
       </div>
+
       <div class="hero__scroll-cue" aria-hidden="true">
-        <span>GULIR</span>
+        <span>Gulir</span>
         <div class="scroll-line"></div>
       </div>
     </section>
 
+    <section class="world-strip reveal" aria-label="Potongan momen dari map dan komunitas">
+      <figure class="world-strip__figure">
+        <picture>
+          <source srcset="images/hero-character.webp" type="image/webp">
+          <img id="heroCharacter" src="images/hero-character.png" alt="Kolase momen dari map Roblox, komunitas, dan karakter yang dibuat Zxiee" width="1983" height="793" fetchpriority="high" decoding="async">
+        </picture>
+        <figcaption class="world-strip__caption">
+          <span class="world-strip__label">Di balik layar</span>
+          <p>Potongan momen dari map, komunitas, dan karakter yang pernah saya bangun.</p>
+        </figcaption>
+      </figure>
+    </section>
+
     <section class="section about-section" id="about">
       <div class="section__inner about-grid">
-        <div class="section-heading">
-          <span class="section-tag">// 01 — Tentang</span>
+        <div class="section-heading reveal">
+          <span class="section-tag"><span>01</span>Tentang</span>
           <h2 class="section-title">Dari ide jadi <em>dunia</em> yang bisa dimainkan.</h2>
         </div>
         <div class="about-content">
-          <p class="about-lead">
+          <p class="about-lead about-lead--large reveal">
             Saya developer Roblox yang fokus pada dua sisi: <strong>scripting</strong> yang bersih dan efisien,
-            serta <strong>building</strong> yang punya rasa dan detail. Bagi saya, game yang bagus terasa
-            seperti tempat sungguhan — bukan cuma kumpulan part dan script.
+            serta <strong>building</strong> yang punya rasa dan detail.
           </p>
-          <p class="about-lead">
-            Sejak mengenal Roblox Studio, saya belajar Luau secara mandiri, mengulik DataStore, module script,
-            hingga membangun sistem combat dan UI custom. Setiap proyek adalah kesempatan untuk membuat
-            sesuatu yang lebih rapi dari proyek sebelumnya.
+          <p class="about-lead reveal">
+            Sejak mengenal Roblox Studio, saya belajar Luau secara mandiri, mengulik DataStore,
+            module script, hingga membangun sistem combat dan UI custom. Bagi saya, game yang bagus
+            terasa seperti tempat sungguhan — bukan cuma kumpulan part dan script.
           </p>
-          <div class="about-stats">
+          <p class="about-lead reveal">
+            Setiap proyek adalah kesempatan untuk membuat sesuatu yang lebih rapi dari proyek
+            sebelumnya. Saya suka bagian yang tidak terlihat: struktur data, alur state,
+            dan detail kecil yang membuat dunia terasa hidup.
+          </p>
+
+          <div class="about-stats reveal">
             <div class="stat-card">
-              <span class="stat-card__number">12+</span>
-              <span class="stat-card__label">Proyek Selesai</span>
+              <span class="stat-card__number" data-count="12" data-suffix="+">12+</span>
+              <span class="stat-card__label">Proyek selesai</span>
             </div>
             <div class="stat-card">
-              <span class="stat-card__number">2</span>
-              <span class="stat-card__label">Tahun Pengalaman</span>
+              <span class="stat-card__number" data-count="2">2</span>
+              <span class="stat-card__label">Tahun pengalaman</span>
             </div>
             <div class="stat-card">
-              <span class="stat-card__number">15.4K+</span>
-              <span class="stat-card__label">Total Visit Game</span>
+              <span class="stat-card__number" data-count="15.4" data-suffix="K+">15.4K+</span>
+              <span class="stat-card__label">Total visit game</span>
             </div>
+          </div>
+
+          <div class="toolbox reveal">
+            <span class="toolbox__label">Toolkit</span>
+            <ul class="toolbox__list">
+              <li>Roblox Studio</li>
+              <li>Luau</li>
+              <li>Blender</li>
+              <li>Figma</li>
+              <li>Git</li>
+              <li>VS Code</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -128,128 +178,158 @@
 
     <section class="section skills-section" id="skills">
       <div class="section__inner">
-        <div class="section-heading">
-          <span class="section-tag">// 02 — Skill</span>
-          <h2 class="section-title">Kemampuan Saya Sebagai Developer</h2>
+        <div class="section-heading reveal">
+          <span class="section-tag"><span>02</span>Skill</span>
+          <h2 class="section-title">Yang saya kerjakan, dari sistem sampai <em>detail kecil</em>.</h2>
         </div>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <span class="skill-card__icon" data-lucide="terminal-square"></span>
-            <h3 class="skill-card__title">Luau Scripting</h3>
-            <p class="skill-card__desc">Server &amp; client script, module, OOP, event-driven system.</p>
-            <div class="skill-card__bar"><span style="width:92%"></span></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon" data-lucide="box"></span>
-            <h3 class="skill-card__title">Building &amp; Modeling</h3>
-            <p class="skill-card__desc">Low-poly hingga detail tinggi, optimasi part untuk performa.</p>
-            <div class="skill-card__bar"><span style="width:88%"></span></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon" data-lucide="layout-panel-left"></span>
-            <h3 class="skill-card__title">UI / UX Design</h3>
-            <p class="skill-card__desc">Custom GUI, animasi tween, layout yang rapi di semua device.</p>
-            <div class="skill-card__bar"><span style="width:85%"></span></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon" data-lucide="database"></span>
-            <h3 class="skill-card__title">DataStore &amp; Backend</h3>
-            <p class="skill-card__desc">Sistem save data, leaderboard, profile, dan session handling.</p>
-            <div class="skill-card__bar"><span style="width:80%"></span></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon" data-lucide="lightbulb"></span>
-            <h3 class="skill-card__title">Game Design</h3>
-            <p class="skill-card__desc">Game loop, balancing, dan struktur progression pemain.</p>
-            <div class="skill-card__bar"><span style="width:83%"></span></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon" data-lucide="users"></span>
-            <h3 class="skill-card__title">Kolaborasi Tim</h3>
-            <p class="skill-card__desc">Kerja bareng builder, artist, dan komposer lewat Git &amp; Trello.</p>
-            <div class="skill-card__bar"><span style="width:90%"></span></div>
-          </div>
+
+        <div class="skills-list">
+          <article class="skill-card skill-card--lead reveal">
+            <span class="skill-card__index">01</span>
+            <div class="skill-card__main">
+              <h3 class="skill-card__title">Luau Scripting</h3>
+              <p class="skill-card__desc">Server &amp; client script, module, OOP, event-driven system, dan state yang mudah dirawat.</p>
+            </div>
+            <span class="skill-card__level">Fokus utama</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-card__index">02</span>
+            <div class="skill-card__main">
+              <h3 class="skill-card__title">Building &amp; Modeling</h3>
+              <p class="skill-card__desc">Low-poly sampai detail tinggi, dengan optimasi part untuk performa.</p>
+            </div>
+            <span class="skill-card__level">Produksi</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-card__index">03</span>
+            <div class="skill-card__main">
+              <h3 class="skill-card__title">UI / UX Design</h3>
+              <p class="skill-card__desc">Custom GUI, animasi tween, dan layout yang tetap rapi di semua ukuran layar.</p>
+            </div>
+            <span class="skill-card__level">Produksi</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-card__index">04</span>
+            <div class="skill-card__main">
+              <h3 class="skill-card__title">DataStore &amp; Backend</h3>
+              <p class="skill-card__desc">Save data, leaderboard, profile, dan session handling yang tahan edge case.</p>
+            </div>
+            <span class="skill-card__level">Produksi</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-card__index">05</span>
+            <div class="skill-card__main">
+              <h3 class="skill-card__title">Game Design</h3>
+              <p class="skill-card__desc">Game loop, balancing, dan struktur progression yang jelas untuk pemain.</p>
+            </div>
+            <span class="skill-card__level">Eksplorasi</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-card__index">06</span>
+            <div class="skill-card__main">
+              <h3 class="skill-card__title">Kolaborasi Tim</h3>
+              <p class="skill-card__desc">Kerja bareng builder, artist, dan komposer lewat Git, Trello, dan review bersama.</p>
+            </div>
+            <span class="skill-card__level">Sehari-hari</span>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="section projects-section" id="projects">
       <div class="section__inner">
-        <div class="section-heading">
-          <span class="section-tag">// 03 — Karya</span>
-          <h2 class="section-title">Pilih sebuah karya untuk lihat detailnya.</h2>
-          <p class="section-desc">Klik kartu di bawah untuk membuka detail proyek — peran saya, genre yang dipakai, dan ceritanya.</p>
+        <div class="section-heading reveal">
+          <span class="section-tag"><span>03</span>Karya</span>
+          <h2 class="section-title">Pilih satu, lihat <em>isi kepalanya</em>.</h2>
+          <p class="section-desc">Klik kartu untuk membuka detail proyek: peran saya, genre, dan cerita di baliknya.</p>
         </div>
-        <div class="filter-bar" id="filterBar">
-          <button class="filter-chip active" data-filter="all">Semua</button>
-          <button class="filter-chip" data-filter="rilis">Map Rilis</button>
-          <button class="filter-chip" data-filter="joki">Jasa Joki</button>
-          <button class="filter-chip" data-filter="scripting">Scripting</button>
-          <button class="filter-chip" data-filter="building">Building</button>
-          <button class="filter-chip" data-filter="ui">UI/UX</button>
+
+        <div class="filter-bar reveal" id="filterBar" role="group" aria-label="Filter proyek">
+          <button class="filter-chip active" data-filter="all" type="button">Semua</button>
+          <button class="filter-chip" data-filter="rilis" type="button">Map rilis</button>
+          <button class="filter-chip" data-filter="joki" type="button">Jasa joki</button>
+          <button class="filter-chip" data-filter="scripting" type="button">Scripting</button>
+          <button class="filter-chip" data-filter="building" type="button">Building</button>
+          <button class="filter-chip" data-filter="ui" type="button">UI/UX</button>
         </div>
-        <div class="projects-grid" id="projectsGrid"></div>
+
+        <div class="projects-grid" id="projectsGrid" aria-live="polite">
+          <noscript><p class="projects-empty">Aktifkan JavaScript untuk melihat daftar proyek.</p></noscript>
+        </div>
       </div>
     </section>
 
     <section class="section contact-section" id="contact">
       <div class="section__inner contact-grid">
-        <div class="section-heading">
-          <span class="section-tag">// 04 — Kontak</span>
-          <h2 class="section-title">Mau bangun sesuatu bersama?</h2>
+        <div class="section-heading reveal">
+          <span class="section-tag"><span>04</span>Kontak</span>
+          <h2 class="section-title">Mau bangun sesuatu <em>bersama?</em></h2>
           <p class="section-desc">
-            Terbuka untuk kolaborasi, freelance, atau sekadar diskusi soal ide game-mu.
-            Kirim pesan, biasanya saya balas dalam 1–2 hari.
+            Terbuka untuk kolaborasi, freelance, atau diskusi soal ide game-mu.
+            Biasanya saya balas dalam 1–2 hari.
           </p>
+
           <div class="contact-links">
             <a href="mailto:ozkae004@gmail.com" class="contact-link">
-              <span data-lucide="mail"></span> ozkae004@gmail.com
+              <span class="contact-link__label">Email</span>
+              <span class="contact-link__value">ozkae004@gmail.com</span>
             </a>
             <a href="https://discord.gg/k5sW2RhJUQ" target="_blank" rel="noopener" class="contact-link">
-              <span data-lucide="message-circle"></span> Discord: StudioFantasy
+              <span class="contact-link__label">Discord</span>
+              <span class="contact-link__value">StudioFantasy</span>
             </a>
             <a href="https://www.roblox.com/id/users/2249908330/profile" target="_blank" rel="noopener" class="contact-link">
-              <span data-lucide="gamepad-2"></span> Profil Roblox @Radyah244
+              <span class="contact-link__label">Roblox</span>
+              <span class="contact-link__value">@Radyah244</span>
             </a>
           </div>
+
+          <button class="copy-email" id="copyEmail" type="button" data-email="ozkae004@gmail.com">
+            Salin alamat email
+          </button>
         </div>
-        <form class="contact-form" id="contactForm">
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
           <div class="form-row">
             <label for="name">Nama</label>
-            <input type="text" id="name" name="name" placeholder="Nama kamu" required>
+            <input type="text" id="name" name="name" placeholder="Nama kamu" autocomplete="name" required>
           </div>
           <div class="form-row">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="kamu@email.com" required>
+            <input type="email" id="email" name="email" placeholder="kamu@email.com" autocomplete="email" required>
           </div>
           <div class="form-row">
             <label for="message">Pesan</label>
-            <textarea id="message" name="message" rows="4" placeholder="Ceritakan proyekmu..." required></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="Ceritakan proyekmu, target, dan timeline-nya." required></textarea>
           </div>
           <button type="submit" class="btn btn--primary btn--full">
-            Kirim Pesan
+            Kirim pesan
             <span data-lucide="send"></span>
           </button>
-          <p class="form-note" id="formNote"></p>
+          <p class="form-note" id="formNote" role="status">Form demo — belum terhubung ke server. Untuk pesan nyata, tulis ke ozkae004@gmail.com.</p>
         </form>
       </div>
     </section>
 
     <footer class="footer">
       <div class="footer__inner">
-        <span>© <span id="year"></span> zxiee. Dibangun dengan HTML, CSS &amp; JS murni.</span>
-        <div class="footer__socials">
-          <a href="#" aria-label="GitHub"><span data-lucide="github"></span></a>
-          <a href="#" aria-label="YouTube"><span data-lucide="youtube"></span></a>
-          <a href="#" aria-label="Twitter/X" class="social-x">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
-              <path d="M18.146 2.5h3.308l-7.227 8.26 8.26 10.74h-6.47l-5.07-6.63-5.8 6.63H1.84l7.73-8.84L1.66 2.5h6.63l4.58 6.06zm-1.16 17.17h1.83L7.084 4.25H5.12z"/>
-            </svg>
-          </a>
-        </div>
+        <span class="footer__copy">© <span id="year"></span> zxiee. Dibangun dengan HTML, CSS, dan Three.js.</span>
+        <nav class="footer__links" aria-label="Tautan lainnya">
+          <a href="https://github.com/01Z43X" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://discord.gg/k5sW2RhJUQ" target="_blank" rel="noopener">Discord</a>
+          <a href="https://www.roblox.com/id/users/2249908330/profile" target="_blank" rel="noopener">Roblox</a>
+          <a href="mailto:ozkae004@gmail.com">Email</a>
+        </nav>
       </div>
     </footer>
   </main>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
 
   <div class="project-modal" id="projectModal" aria-hidden="true">
     <div class="project-modal__backdrop" id="modalBackdrop"></div>
@@ -263,7 +343,7 @@
       </div>
       <div class="project-modal__body">
         <span class="project-modal__index" id="modalIndex">01 / 06</span>
-        <h3 class="project-modal__title" id="modalTitle">Judul Proyek</h3>
+        <h3 class="project-modal__title" id="modalTitle">Judul proyek</h3>
         <p class="project-modal__desc" id="modalDesc">Deskripsi proyek...</p>
         <div class="project-modal__meta">
           <div class="meta-block">
@@ -271,7 +351,7 @@
             <span class="meta-block__value" id="modalRole">—</span>
           </div>
           <div class="meta-block">
-            <span class="meta-block__label">genre</span>
+            <span class="meta-block__label">Genre</span>
             <span class="meta-block__value" id="modalgenre">—</span>
           </div>
           <div class="meta-block">
@@ -286,15 +366,38 @@
             <span data-lucide="external-link"></span>
           </a>
           <div class="project-modal__nav">
-            <button id="modalPrev" aria-label="Proyek sebelumnya"><span data-lucide="chevron-left"></span></button>
-            <button id="modalNext" aria-label="Proyek berikutnya"><span data-lucide="chevron-right"></span></button>
+            <button id="modalPrev" type="button" aria-label="Proyek sebelumnya"><span data-lucide="chevron-left"></span></button>
+            <button id="modalNext" type="button" aria-label="Proyek berikutnya"><span data-lucide="chevron-right"></span></button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <div class="palette" id="commandPalette" aria-hidden="true">
+    <div class="palette__backdrop" data-palette-close></div>
+    <div class="palette__panel" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+      <div class="palette__search">
+        <span class="palette__prompt" aria-hidden="true">&gt;</span>
+        <input id="paletteInput" type="text" placeholder="Cari bagian, proyek, atau aksi..." autocomplete="off" spellcheck="false" aria-label="Cari bagian, proyek, atau aksi" aria-controls="paletteList" aria-activedescendant="">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette__list" id="paletteList" role="listbox" aria-label="Hasil pencarian"></ul>
+      <p class="palette__empty" id="paletteEmpty" hidden>Tidak ada hasil. Coba kata lain.</p>
+      <div class="palette__hint">
+        <span><kbd>↑</kbd><kbd>↓</kbd> pilih</span>
+        <span><kbd>Enter</kbd> buka</span>
+        <span><kbd>Ctrl</kbd><kbd>K</kbd> tutup</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/vendor/lucide.min.js"></script>
   <script src="js/projects-data.js"></script>
   <script src="js/main.js"></script>
+  <script type="module" src="js/scene3d.js"></script>
+  <script src="js/enhance.js" defer></script>
 </body>
 </html>
