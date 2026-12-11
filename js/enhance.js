@@ -1,5 +1,5 @@
 /* zxiee. — page enhancements
-   Theme toggle, avatar motion control, skill ring progress,
+   Theme toggle, 3D avatar parallax & motion control, skill ring progress,
    navigation state, scroll progress, reveals, counters, card tilt,
    command palette, copy-to-clipboard, back to top. */
 (function () {
@@ -54,7 +54,7 @@
   function applyTheme(theme, persist) {
     var next = theme === 'light' ? 'light' : 'dark';
     doc.documentElement.setAttribute('data-theme', next);
-    if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#FAF5F3' : '#110D10');
+    if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#FBF7F5' : '#100C0E');
     if (themeToggle) {
       var isLight = next === 'light';
       themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
@@ -63,9 +63,6 @@
     if (persist) {
       try { window.localStorage.setItem(THEME_KEY, next); } catch (err) { /* ignore storage restrictions */ }
     }
-    try {
-      window.dispatchEvent(new CustomEvent('zxiee:themechange', { detail: { theme: next } }));
-    } catch (err) { /* ignore */ }
   }
 
   applyTheme(getSavedTheme(), false);
@@ -80,29 +77,30 @@
   }
 
   /* ---------------------------------------------------------
-     Avatar Motion Pause Toggle + Fine-Pointer Tilt (R-39)
+     3D Avatar Motion Pause Toggle + Interactive 3D Parallax (R-39)
      --------------------------------------------------------- */
-  var heroStage = $('.hero__stage');
+  var heroStage = $('#heroStage');
   var avatarShowcase = $('#avatarShowcase');
   var motionToggle = $('#motionToggle');
   var motionLabel = $('.stage-motion-toggle__label', motionToggle);
   var motionPaused = false;
+
+  function resetAvatarPose() {
+    if (!avatarShowcase) return;
+    avatarShowcase.style.setProperty('--avatar-rx', '0deg');
+    avatarShowcase.style.setProperty('--avatar-ry', '0deg');
+    avatarShowcase.style.setProperty('--avatar-scale', '1');
+  }
 
   function setMotionPaused(paused) {
     motionPaused = Boolean(paused);
     if (heroStage) heroStage.classList.toggle('is-motion-paused', motionPaused);
     if (motionToggle) {
       motionToggle.setAttribute('aria-pressed', motionPaused ? 'true' : 'false');
-      motionToggle.setAttribute('aria-label', motionPaused ? 'Putar animasi avatar dan latar 3D' : 'Jeda animasi avatar dan latar 3D');
+      motionToggle.setAttribute('aria-label', motionPaused ? 'Putar animasi avatar' : 'Jeda animasi avatar');
     }
     if (motionLabel) motionLabel.textContent = motionPaused ? 'Putar gerak' : 'Jeda gerak';
-    if (motionPaused && avatarShowcase) {
-      avatarShowcase.style.setProperty('--avatar-rx', '0deg');
-      avatarShowcase.style.setProperty('--avatar-ry', '0deg');
-    }
-    try {
-      window.dispatchEvent(new CustomEvent('zxiee:motiontoggle', { detail: { paused: motionPaused } }));
-    } catch (err) { /* ignore */ }
+    if (motionPaused) resetAvatarPose();
   }
 
   if (motionToggle) {
@@ -114,23 +112,20 @@
   if (heroStage && avatarShowcase && finePointer && !reduced.matches) {
     heroStage.addEventListener('pointermove', function (event) {
       if (motionPaused || reduced.matches) return;
-      var rect = heroStage.getBoundingClientRect();
+      var rect = avatarShowcase.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      var px = (event.clientX - rect.left) / rect.width;
-      var py = (event.clientY - rect.top) / rect.height;
-      avatarShowcase.style.setProperty('--avatar-rx', ((py - 0.5) * -7).toFixed(2) + 'deg');
-      avatarShowcase.style.setProperty('--avatar-ry', ((px - 0.5) * 9).toFixed(2) + 'deg');
+      var px = Math.max(-0.6, Math.min(1.6, (event.clientX - rect.left) / rect.width));
+      var py = Math.max(-0.6, Math.min(1.6, (event.clientY - rect.top) / rect.height));
+      avatarShowcase.style.setProperty('--avatar-rx', ((py - 0.5) * -10).toFixed(2) + 'deg');
+      avatarShowcase.style.setProperty('--avatar-ry', ((px - 0.5) * 14).toFixed(2) + 'deg');
+      avatarShowcase.style.setProperty('--avatar-scale', '1.03');
     }, { passive: true });
 
-    heroStage.addEventListener('pointerleave', function () {
-      avatarShowcase.style.setProperty('--avatar-rx', '0deg');
-      avatarShowcase.style.setProperty('--avatar-ry', '0deg');
-    });
+    heroStage.addEventListener('pointerleave', resetAvatarPose);
   }
 
   /* ---------------------------------------------------------
-     Skill Progress Rings (renders numeric ratios when provided;
-     preserves dashed orbital ring for [REAL DATA])
+     Skill Progress Rings
      --------------------------------------------------------- */
   var RING_CIRCUMFERENCE = 2 * Math.PI * 30;
 
