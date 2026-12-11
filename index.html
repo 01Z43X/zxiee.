@@ -6,9 +6,9 @@
   <title>Zxiee | Roblox Developer &amp; Worldbuilder</title>
   <meta name="description" content="Portofolio Zxiee, Roblox developer. Luau, level design, UI, dan sistem gameplay.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#100C0E">
+  <meta name="theme-color" content="#0E0B0D">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'self';">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23100C0E'/%3E%3Cpath d='M10 10h12l-12 12h12' fill='none' stroke='%23F49AC1' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0B0D'/%3E%3Cpath d='M10 10h12l-12 12h12' fill='none' stroke='%23E8A6C2' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,36 +35,28 @@
         <a href="#contact" class="navbar__link" data-section="contact">Kontak</a>
       </nav>
       <div class="navbar__tools">
-        <button class="navbar__search liquid-ctrl" id="paletteOpen" type="button" aria-label="Buka pencarian cepat">
-          <span class="liquid-ctrl__content">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M20 20l-3.5-3.5"></path>
-            </svg>
-            <span class="search-label">Cari karya</span>
-            <kbd id="paletteKbd">Ctrl K</kbd>
-          </span>
-          <span class="circle-overlay" aria-hidden="true"></span>
+        <button class="lg-glass lg-search" id="paletteOpen" type="button" aria-label="Buka pencarian cepat">
+          <svg class="lg-search__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="8.75" cy="8.75" r="5.5" stroke="currentColor" stroke-width="1.7"></circle>
+            <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+          <span class="lg-search__label">Cari</span>
+          <kbd id="paletteKbd">Ctrl K</kbd>
         </button>
-        <button class="theme-toggle liquid-icon-btn" id="themeToggle" type="button" aria-label="Ganti ke mode terang" aria-pressed="false">
-          <span class="liquid-ctrl__content">
-            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-            </svg>
-            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </span>
-          <span class="circle-overlay" aria-hidden="true"></span>
+        <button class="lg-glass lg-icon theme-toggle" id="themeToggle" type="button" aria-label="Ganti ke mode terang" aria-pressed="false">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.65"></circle>
+            <path d="M10 2.5v1.6M10 15.9v1.6M4.7 4.7l1.15 1.15M14.15 14.15l1.15 1.15M2.5 10h1.6M15.9 10h1.6M4.7 15.3l1.15-1.15M14.15 5.85l1.15-1.15" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"></path>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M16.2 11.9A6.6 6.6 0 0 1 8.1 3.8a6.7 6.7 0 1 0 8.1 8.1Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"></path>
+          </svg>
         </button>
-        <span class="navbar__status">Terbuka untuk proyek</span>
       </div>
-      <button class="navbar__burger liquid-icon-btn" id="burgerBtn" type="button" aria-label="Buka menu" aria-expanded="false">
-        <span class="liquid-ctrl__content navbar__burger-lines">
+      <button class="lg-glass lg-icon navbar__burger" id="burgerBtn" type="button" aria-label="Buka menu" aria-expanded="false">
+        <span class="navbar__burger-lines" aria-hidden="true">
           <span></span><span></span><span></span>
         </span>
-        <span class="circle-overlay" aria-hidden="true"></span>
       </button>
     </div>
   </header>
@@ -99,30 +91,16 @@
             level design yang punya rasa, dan UI yang rapi di semua device.
           </p>
           <div class="hero__actions">
-            <a href="#projects" class="liquid-btn liquid-btn--primary" style="--w: 220px; --h: 56px; --tr: 4px;">
-              <span class="btn-text">Lihat karya</span>
-              <span class="btn-icon" aria-hidden="true">
-                <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14"></path>
-                  <path d="m13 5 7 7-7 7"></path>
-                </svg>
-              </span>
-              <span class="circle-overlay" aria-hidden="true"></span>
+            <a href="#projects" class="lg-glass lg-btn lg-btn--primary">
+              <span>Lihat karya</span>
             </a>
-            <a href="#contact" class="liquid-btn liquid-btn--ghost" style="--w: 210px; --h: 56px; --tr: 4px;">
-              <span class="btn-text">Mulai proyek</span>
-              <span class="btn-icon" aria-hidden="true">
-                <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M8 7h9v9"></path>
-                </svg>
-              </span>
-              <span class="circle-overlay" aria-hidden="true"></span>
+            <a href="#contact" class="lg-glass lg-btn">
+              <span>Mulai proyek</span>
             </a>
           </div>
           <ul class="hero__facts">
             <li><span>Lokasi</span>Indonesia · GMT+7</li>
-            <li><span>Fokus</span>Luau · Level design · UI</li>
+            <li><span>Fokus</span>Luau, Level design, UI</li>
             <li><span>Status</span>Terbuka untuk freelance</li>
           </ul>
         </div>
@@ -145,18 +123,15 @@
             <div class="avatar-3d__floor" aria-hidden="true"></div>
           </div>
           <div class="stage-controls">
-            <button class="liquid-btn liquid-btn--subtle liquid-btn--compact" id="motionToggle" type="button" aria-pressed="false" aria-label="Jeda animasi avatar" style="--w: 164px; --h: 44px; --tr: 3px;">
-              <span class="btn-text stage-motion-toggle__label">Jeda gerak</span>
-              <span class="btn-icon" aria-hidden="true">
-                <svg class="svg motion-icon--pause" viewBox="0 0 24 24" fill="currentColor">
-                  <rect x="6" y="5" width="4" height="14" rx="1.2"></rect>
-                  <rect x="14" y="5" width="4" height="14" rx="1.2"></rect>
-                </svg>
-                <svg class="svg motion-icon--play" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M7 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 7 5.2Z"></path>
-                </svg>
-              </span>
-              <span class="circle-overlay" aria-hidden="true"></span>
+            <button class="lg-glass lg-btn lg-btn--compact" id="motionToggle" type="button" aria-pressed="false" aria-label="Jeda animasi avatar">
+              <svg class="motion-icon motion-icon--pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="3" width="2.6" height="10" rx="1"></rect>
+                <rect x="9.4" y="3" width="2.6" height="10" rx="1"></rect>
+              </svg>
+              <svg class="motion-icon motion-icon--play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4.5 3.3v9.4c0 .6.66.96 1.16.64l7.4-4.7a.75.75 0 0 0 0-1.28l-7.4-4.7A.75.75 0 0 0 4.5 3.3Z"></path>
+              </svg>
+              <span class="stage-motion-toggle__label">Jeda gerak</span>
             </button>
           </div>
         </div>
@@ -179,8 +154,8 @@
     <section class="section about-section" id="about">
       <div class="section__inner about-grid">
         <div class="section-heading reveal">
-          <span class="section-tag"><span>01</span>Tentang</span>
-          <h2 class="section-title">Dari ide jadi <em>dunia</em> yang bisa dimainkan.</h2>
+          <span class="section-tag"><span>01</span> Tentang</span>
+          <h2 class="section-title">Dari ide jadi dunia yang bisa dimainkan.</h2>
         </div>
         <div class="about-content">
           <p class="about-lead about-lead--large reveal">
@@ -231,13 +206,13 @@
     <section class="section skills-section" id="skills">
       <div class="section__inner">
         <div class="section-heading reveal">
-          <span class="section-tag"><span>02</span>Skill</span>
-          <h2 class="section-title">Yang saya kerjakan, dari sistem sampai <em>detail kecil</em>.</h2>
+          <span class="section-tag"><span>02</span> Skill</span>
+          <h2 class="section-title">Yang saya kerjakan, dari sistem sampai detail kecil.</h2>
           <p class="section-desc">Setiap kemampuan disertai nomor skill dan indikator tahap proses pengerjaan.</p>
         </div>
 
         <div class="skills-list">
-          <article class="skill-card skill-card--lead reveal" data-skill-tier="utama" data-skill-progress="100%">
+          <article class="skill-card skill-card--lead reveal" data-skill-progress="100%">
             <div class="skill-ring-wrap" aria-label="Skill 01, tahap Fokus utama">
               <svg class="skill-ring" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
                 <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
@@ -254,7 +229,7 @@
             </div>
           </article>
 
-          <article class="skill-card reveal" data-skill-tier="produksi" data-skill-progress="78%">
+          <article class="skill-card reveal" data-skill-progress="78%">
             <div class="skill-ring-wrap" aria-label="Skill 02, tahap Produksi">
               <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
                 <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
@@ -271,7 +246,7 @@
             </div>
           </article>
 
-          <article class="skill-card reveal" data-skill-tier="produksi" data-skill-progress="78%">
+          <article class="skill-card reveal" data-skill-progress="78%">
             <div class="skill-ring-wrap" aria-label="Skill 03, tahap Produksi">
               <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
                 <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
@@ -288,7 +263,7 @@
             </div>
           </article>
 
-          <article class="skill-card reveal" data-skill-tier="produksi" data-skill-progress="78%">
+          <article class="skill-card reveal" data-skill-progress="78%">
             <div class="skill-ring-wrap" aria-label="Skill 04, tahap Produksi">
               <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
                 <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
@@ -305,7 +280,7 @@
             </div>
           </article>
 
-          <article class="skill-card reveal" data-skill-tier="eksplorasi" data-skill-progress="55%">
+          <article class="skill-card reveal" data-skill-progress="55%">
             <div class="skill-ring-wrap" aria-label="Skill 05, tahap Eksplorasi">
               <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
                 <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
@@ -322,7 +297,7 @@
             </div>
           </article>
 
-          <article class="skill-card reveal" data-skill-tier="harian" data-skill-progress="68%">
+          <article class="skill-card reveal" data-skill-progress="68%">
             <div class="skill-ring-wrap" aria-label="Skill 06, tahap Sehari-hari">
               <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
                 <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
@@ -345,18 +320,18 @@
     <section class="section projects-section" id="projects">
       <div class="section__inner">
         <div class="section-heading reveal">
-          <span class="section-tag"><span>03</span>Karya</span>
-          <h2 class="section-title">Pilih satu, lihat <em>isi kepalanya</em>.</h2>
+          <span class="section-tag"><span>03</span> Karya</span>
+          <h2 class="section-title">Pilih satu, lihat isi kepalanya.</h2>
           <p class="section-desc">Klik kartu untuk membuka detail proyek: peran saya, genre, dan cerita di baliknya.</p>
         </div>
 
         <div class="filter-bar reveal" id="filterBar" role="group" aria-label="Filter proyek">
-          <button class="filter-chip liquid-ctrl active" data-filter="all" type="button"><span class="liquid-ctrl__content">Semua</span><span class="circle-overlay" aria-hidden="true"></span></button>
-          <button class="filter-chip liquid-ctrl" data-filter="rilis" type="button"><span class="liquid-ctrl__content">Map rilis</span><span class="circle-overlay" aria-hidden="true"></span></button>
-          <button class="filter-chip liquid-ctrl" data-filter="joki" type="button"><span class="liquid-ctrl__content">Jasa joki</span><span class="circle-overlay" aria-hidden="true"></span></button>
-          <button class="filter-chip liquid-ctrl" data-filter="scripting" type="button"><span class="liquid-ctrl__content">Scripting</span><span class="circle-overlay" aria-hidden="true"></span></button>
-          <button class="filter-chip liquid-ctrl" data-filter="building" type="button"><span class="liquid-ctrl__content">Building</span><span class="circle-overlay" aria-hidden="true"></span></button>
-          <button class="filter-chip liquid-ctrl" data-filter="ui" type="button"><span class="liquid-ctrl__content">UI/UX</span><span class="circle-overlay" aria-hidden="true"></span></button>
+          <button class="lg-glass lg-pill filter-chip active" data-filter="all" type="button">Semua</button>
+          <button class="lg-glass lg-pill filter-chip" data-filter="rilis" type="button">Map rilis</button>
+          <button class="lg-glass lg-pill filter-chip" data-filter="joki" type="button">Jasa joki</button>
+          <button class="lg-glass lg-pill filter-chip" data-filter="scripting" type="button">Scripting</button>
+          <button class="lg-glass lg-pill filter-chip" data-filter="building" type="button">Building</button>
+          <button class="lg-glass lg-pill filter-chip" data-filter="ui" type="button">UI/UX</button>
         </div>
 
         <div class="projects-grid" id="projectsGrid" aria-live="polite">
@@ -368,8 +343,8 @@
     <section class="section contact-section" id="contact">
       <div class="section__inner contact-grid">
         <div class="section-heading reveal">
-          <span class="section-tag"><span>04</span>Kontak</span>
-          <h2 class="section-title">Mau bangun sesuatu <em>bersama?</em></h2>
+          <span class="section-tag"><span>04</span> Kontak</span>
+          <h2 class="section-title">Mau bangun sesuatu bersama?</h2>
           <p class="section-desc">
             Terbuka untuk kolaborasi, freelance, atau diskusi soal ide game-mu.
             Biasanya saya balas dalam 1-2 hari.
@@ -390,15 +365,8 @@
             </a>
           </div>
 
-          <button class="copy-email liquid-btn liquid-btn--subtle" id="copyEmail" type="button" data-email="ozkae004@gmail.com" style="--w: 224px; --h: 48px; --tr: 4px;">
-            <span class="btn-text">Salin alamat email</span>
-            <span class="btn-icon" aria-hidden="true">
-              <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-            </span>
-            <span class="circle-overlay" aria-hidden="true"></span>
+          <button class="lg-glass lg-btn copy-email" id="copyEmail" type="button" data-email="ozkae004@gmail.com">
+            <span>Salin alamat email</span>
           </button>
         </div>
 
@@ -415,15 +383,8 @@
             <label for="message">Pesan</label>
             <textarea id="message" name="message" rows="5" placeholder="Ceritakan proyekmu, target, dan timeline-nya." required></textarea>
           </div>
-          <button type="submit" class="liquid-btn liquid-btn--primary liquid-btn--full" style="--w: 100%; --h: 56px; --tr: 4px;">
-            <span class="btn-text">Kirim pesan</span>
-            <span class="btn-icon" aria-hidden="true">
-              <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m22 2-7 20-4-9-9-4Z"></path>
-                <path d="M22 2 11 13"></path>
-              </svg>
-            </span>
-            <span class="circle-overlay" aria-hidden="true"></span>
+          <button type="submit" class="lg-glass lg-btn lg-btn--primary lg-btn--full">
+            <span>Kirim pesan</span>
           </button>
           <p class="form-note" id="formNote" role="status">Form demo: belum terhubung ke server. Untuk pesan nyata, tulis ke ozkae004@gmail.com.</p>
         </form>
@@ -443,31 +404,23 @@
     </footer>
   </main>
 
-  <button class="to-top liquid-icon-btn" id="toTop" type="button" aria-label="Kembali ke atas">
-    <span class="liquid-ctrl__content">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 19V5"></path>
-        <path d="m5 12 7-7 7 7"></path>
-      </svg>
-    </span>
-    <span class="circle-overlay" aria-hidden="true"></span>
+  <button class="lg-glass lg-icon to-top" id="toTop" type="button" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M10 15V5M5.5 9.5 10 5l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
   </button>
 
   <div class="project-modal" id="projectModal" aria-hidden="true">
     <div class="project-modal__backdrop" id="modalBackdrop"></div>
     <div class="project-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="project-modal__close liquid-icon-btn" id="modalClose" type="button" aria-label="Tutup detail">
-        <span class="liquid-ctrl__content">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </span>
-        <span class="circle-overlay" aria-hidden="true"></span>
+      <button class="lg-glass lg-icon project-modal__close" id="modalClose" type="button" aria-label="Tutup detail">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
       </button>
       <div class="project-modal__media">
         <img id="modalImage" src="" alt="" width="800" height="500">
-        <div class="project-modal__media-tag" id="modalCategory">SCRIPTING</div>
+        <div class="project-modal__media-tag" id="modalCategory">Scripting</div>
       </div>
       <div class="project-modal__body">
         <span class="project-modal__index" id="modalIndex">01 / 06</span>
@@ -489,32 +442,19 @@
         </div>
         <ul class="project-modal__highlights" id="modalHighlights"></ul>
         <div class="project-modal__actions">
-          <a href="#" id="modalLink" target="_blank" rel="noopener" class="liquid-btn liquid-btn--primary" style="--w: 224px; --h: 50px; --tr: 4px;">
-            <span class="btn-text">Mainkan di Roblox</span>
-            <span class="btn-icon" aria-hidden="true">
-              <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"></path>
-                <path d="M8 7h9v9"></path>
-              </svg>
-            </span>
-            <span class="circle-overlay" aria-hidden="true"></span>
+          <a href="#" id="modalLink" target="_blank" rel="noopener" class="lg-glass lg-btn lg-btn--primary">
+            <span>Mainkan di Roblox</span>
           </a>
           <div class="project-modal__nav">
-            <button class="liquid-icon-btn" id="modalPrev" type="button" aria-label="Proyek sebelumnya">
-              <span class="liquid-ctrl__content">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m15 18-6-6 6-6"></path>
-                </svg>
-              </span>
-              <span class="circle-overlay" aria-hidden="true"></span>
+            <button class="lg-glass lg-icon" id="modalPrev" type="button" aria-label="Proyek sebelumnya">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 5.5 8 10l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
             </button>
-            <button class="liquid-icon-btn" id="modalNext" type="button" aria-label="Proyek berikutnya">
-              <span class="liquid-ctrl__content">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
-              </span>
-              <span class="circle-overlay" aria-hidden="true"></span>
+            <button class="lg-glass lg-icon" id="modalNext" type="button" aria-label="Proyek berikutnya">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M7.5 5.5 12 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
             </button>
           </div>
         </div>
@@ -526,9 +466,9 @@
     <div class="palette__backdrop" data-palette-close></div>
     <div class="palette__panel" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
       <div class="palette__search">
-        <svg class="palette__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M20 20l-3.5-3.5"></path>
+        <svg class="palette__search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="8.75" cy="8.75" r="5.5" stroke="currentColor" stroke-width="1.7"></circle>
+          <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
         </svg>
         <input id="paletteInput" type="text" placeholder="Cari bagian, karya, atau aksi..." autocomplete="off" spellcheck="false" aria-label="Cari bagian, karya, atau aksi" aria-controls="paletteList" aria-activedescendant="">
         <kbd>Esc</kbd>
