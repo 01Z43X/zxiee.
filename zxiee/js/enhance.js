@@ -54,7 +54,7 @@
   function applyTheme(theme, persist) {
     var next = theme === 'light' ? 'light' : 'dark';
     doc.documentElement.setAttribute('data-theme', next);
-    if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#FBF7F5' : '#100C0E');
+    if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#FBF8F9' : '#0E0B0D');
     if (themeToggle) {
       var isLight = next === 'light';
       themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
@@ -250,11 +250,32 @@
 
   observeReveals(doc);
 
+  /* ---------------------------------------------------------
+     Replace AI-style thin Lucide arrow circle on project cards
+     with clean Liquid Glass "Detail" label pill
+     --------------------------------------------------------- */
+  function upgradeProjectCards(root) {
+    $$('.project-card__arrow', root).forEach(function (el) {
+      if (el.dataset.upgraded || el.tagName === 'SPAN') return;
+      var pill = doc.createElement('span');
+      pill.className = 'project-card__arrow';
+      pill.dataset.upgraded = '1';
+      pill.textContent = 'Detail';
+      if (el.parentNode) el.parentNode.replaceChild(pill, el);
+    });
+  }
+
+  upgradeProjectCards(doc);
+  doc.addEventListener('DOMContentLoaded', function () { upgradeProjectCards(doc); });
+  window.addEventListener('load', function () { upgradeProjectCards(doc); }, { once: true });
+
   if (hasIO && window.MutationObserver) {
     var grid = $('#projectsGrid');
     if (grid) {
-      new MutationObserver(function () { observeReveals(grid); })
-        .observe(grid, { childList: true, subtree: true });
+      new MutationObserver(function () {
+        observeReveals(grid);
+        upgradeProjectCards(grid);
+      }).observe(grid, { childList: true, subtree: true });
     }
   }
 

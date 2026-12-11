@@ -4,51 +4,45 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
 ## Read
 
-A contemporary Roblox developer portfolio harmonized with the owner's sakura-blossom and sage-mint Roblox avatar. Built with soft tonal surface layering instead of wireframe borders or HUD lines: dark plum-charcoal by default, with a full porcelain-cream light mode toggle.
+A calm, contemporary portfolio for a Roblox developer, harmonized with the owner's sakura-blossom Roblox avatar. Soft tonal layers, unified monochrome-plum typography with a single restrained sakura-rose accent, and Apple-inspired Liquid Glass controls.
 
 ## Palette
 
 ### Dark mode (default)
 | Token | Value | Use |
 | --- | --- | --- |
-| Ink | `#100C0E` | Deep plum-charcoal page base |
-| Surface | `#1A1317` | Soft tonal cards, form, modals |
-| Surface-2 | `#231A1F` | Elevated pills, inputs, hover surfaces |
-| Bone | `#F7F1ED` | Porcelain primary text (17.35:1 on Ink) |
-| Muted | `#C8BCC3` | Secondary text (9.95:1 on Surface) |
-| Sakura | `#F49AC1` | Primary accent: focus, active markers, liquid fill |
-| Sage | `#8EC59B` | Secondary avatar accent: liquid hover flood, stage tint |
+| Ink | `#0E0B0D` | Page base |
+| Surface | `#171215` | Tonal cards, form, modals |
+| Surface-2 | `#211A1E` | Secondary pills, inputs |
+| Bone | `#F5F0F2` | Unified headings & primary text (17.37:1 on Ink) |
+| Muted | `#B9AEB4` | Secondary text (8.62:1 on Surface) |
+| Accent | `#E8A6C2` | Single restrained sakura-rose accent: logo dot, active markers, skill rings |
 
 ### Light mode (`[data-theme="light"]`)
 | Token | Value | Use |
 | --- | --- | --- |
-| Ink | `#FBF7F5` | Warm porcelain page base |
-| Surface | `#FFFFFF` | Soft elevated cards, form, modals |
-| Surface-2 | `#F3EAE6` | Soft tinted pills, inputs, hover surfaces |
-| Bone | `#21151B` | Deep plum primary text (16.61:1 on Ink) |
-| Muted | `#56434D` | Secondary text (9.11:1 on Surface) |
-| Sakura | `#B8326A` | Accessible berry-sakura accent (5.67:1 on Surface) |
-| Sage | `#2B6843` | Accessible moss-sage secondary accent (6.64:1 on Surface) |
+| Ink | `#FBF8F9` | Porcelain page base |
+| Surface | `#FFFFFF` | Cards, form, modals |
+| Surface-2 | `#F2ECEE` | Secondary pills, inputs |
+| Bone | `#1B1417` | Unified headings & primary text (17.17:1 on Ink) |
+| Muted | `#594A51` | Secondary text (8.32:1 on Surface) |
+| Accent | `#9A3B64` | Deep sakura rosewood accent (6.60:1 on Surface) |
 
 ## Type
 
-- Display: **Bricolage Grotesque** — expressive, crisp headlines without hollow text strokes.
-- Body: **Instrument Sans** — warm, clean companion.
-- Metadata: **IBM Plex Mono**, small labels only.
+- Display: **Bricolage Grotesque** — unified neutral `--bone` color across headings, no multi-color word clashes.
+- Body & UI labels: **Instrument Sans** — clean sentence-case UI across tags, filters, pills, and cards instead of monospace uppercase templates.
 
-## Layout & Surface Philosophy
+## Controls & Overrides (R-37)
 
-- Borderless tonal hierarchy: no HUD corner brackets, no hairline section rules, no boxy outlines. Sections and cards separate via tonal surface shifts (`Ink` -> `Surface` -> `Surface-2`) and soft ambient elevation.
-- Hero features the large 3D-tilting Roblox avatar directly on the stage with zero background polyhedron or wireframe clutter.
-- Skills combine a lead featured card (`01 Luau Scripting`) with a 2-column editorial grid (`02`–`06`), each showing a circular SVG progress ring, its skill number (`01`–`06`), and its qualitative stage (`Fokus utama`, `Produksi`, `Eksplorasi`, `Sehari-hari`).
+- **iPhone-style Liquid Glass buttons (owner direction):** Frosted translucent glass (`backdrop-filter: blur(22px) saturate(180%)`) with specular rim highlights and subtle tactile press compression (`scale(0.965)`), with zero glow or bright flash on press/click.
+- **Icons:** Custom minimal Apple-proportioned SVGs only where functionally needed (search, theme, play/pause, close, prev/next, back-to-top); no Lucide thin-stroke `↗` badges on cards or CTAs.
 
-## Motion & Liquid UI
+## 3D Avatar
 
-- Large interactive 3D avatar with smooth entrance, gentle 3D sway/levitation, grounded floor shadow, and pointer parallax (plus a pausable motion control and full `prefers-reduced-motion` support).
-- Liquid `circle-overlay` flood animation applied across all buttons (Hero CTAs, search trigger, theme toggle, motion toggle, filter chips, email copy, form submit, modal controls, back-to-top).
+- Large interactive 3D-tilting Roblox avatar on the hero stage with grounded floor shadow and soft atmospheric aura; zero background 3D polyhedron or wireframe lines.
 
 ## Constraints
 
 - Keep `js/protection.js`, `js/projects-data.js`, `js/main.js`, and modal behavior intact.
-- No remote scripts. Icons use crisp inline SVG and vendored `js/vendor/lucide.min.js`.
-- Every image is sized; hero avatar loads eagerly with `fetchpriority="high"` and below-the-fold images lazy-load.
+- No remote scripts. Every image is sized; hero avatar loads with `fetchpriority="high"`; below-the-fold images lazy-load.
