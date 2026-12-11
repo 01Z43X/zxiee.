@@ -1,7 +1,7 @@
 /* zxiee. — page enhancements
-   Navigation state, scroll progress, reveals, counters, card tilt,
-   command palette, copy-to-clipboard, back to top.
-   Everything degrades to static content without this file. */
+   Theme toggle, avatar motion control, skill ring progress,
+   navigation state, scroll progress, reveals, counters, card tilt,
+   command palette, copy-to-clipboard, back to top. */
 (function () {
   'use strict';
 
@@ -34,6 +34,131 @@
       toastEl.classList.remove('is-visible');
     }, 2400);
   }
+
+  /* ---------------------------------------------------------
+     Dual Theme Toggle (dark plum-charcoal <-> light porcelain)
+     --------------------------------------------------------- */
+  var themeToggle = $('#themeToggle');
+  var themeMeta = $('meta[name="theme-color"]');
+  var THEME_KEY = 'zxiee_theme';
+
+  function getSavedTheme() {
+    try {
+      var saved = window.localStorage.getItem(THEME_KEY);
+      return saved === 'light' || saved === 'dark' ? saved : 'dark';
+    } catch (err) {
+      return 'dark';
+    }
+  }
+
+  function applyTheme(theme, persist) {
+    var next = theme === 'light' ? 'light' : 'dark';
+    doc.documentElement.setAttribute('data-theme', next);
+    if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#FAF5F3' : '#110D10');
+    if (themeToggle) {
+      var isLight = next === 'light';
+      themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+      themeToggle.setAttribute('aria-label', isLight ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
+    }
+    if (persist) {
+      try { window.localStorage.setItem(THEME_KEY, next); } catch (err) { /* ignore storage restrictions */ }
+    }
+    try {
+      window.dispatchEvent(new CustomEvent('zxiee:themechange', { detail: { theme: next } }));
+    } catch (err) { /* ignore */ }
+  }
+
+  applyTheme(getSavedTheme(), false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var current = doc.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      var next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next, true);
+      toast(next === 'light' ? 'Mode terang aktif' : 'Mode gelap aktif');
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Avatar Motion Pause Toggle + Fine-Pointer Tilt (R-39)
+     --------------------------------------------------------- */
+  var heroStage = $('.hero__stage');
+  var avatarShowcase = $('#avatarShowcase');
+  var motionToggle = $('#motionToggle');
+  var motionLabel = $('.stage-motion-toggle__label', motionToggle);
+  var motionPaused = false;
+
+  function setMotionPaused(paused) {
+    motionPaused = Boolean(paused);
+    if (heroStage) heroStage.classList.toggle('is-motion-paused', motionPaused);
+    if (motionToggle) {
+      motionToggle.setAttribute('aria-pressed', motionPaused ? 'true' : 'false');
+      motionToggle.setAttribute('aria-label', motionPaused ? 'Putar animasi avatar dan latar 3D' : 'Jeda animasi avatar dan latar 3D');
+    }
+    if (motionLabel) motionLabel.textContent = motionPaused ? 'Putar gerak' : 'Jeda gerak';
+    if (motionPaused && avatarShowcase) {
+      avatarShowcase.style.setProperty('--avatar-rx', '0deg');
+      avatarShowcase.style.setProperty('--avatar-ry', '0deg');
+    }
+    try {
+      window.dispatchEvent(new CustomEvent('zxiee:motiontoggle', { detail: { paused: motionPaused } }));
+    } catch (err) { /* ignore */ }
+  }
+
+  if (motionToggle) {
+    motionToggle.addEventListener('click', function () {
+      setMotionPaused(!motionPaused);
+    });
+  }
+
+  if (heroStage && avatarShowcase && finePointer && !reduced.matches) {
+    heroStage.addEventListener('pointermove', function (event) {
+      if (motionPaused || reduced.matches) return;
+      var rect = heroStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var px = (event.clientX - rect.left) / rect.width;
+      var py = (event.clientY - rect.top) / rect.height;
+      avatarShowcase.style.setProperty('--avatar-rx', ((py - 0.5) * -7).toFixed(2) + 'deg');
+      avatarShowcase.style.setProperty('--avatar-ry', ((px - 0.5) * 9).toFixed(2) + 'deg');
+    }, { passive: true });
+
+    heroStage.addEventListener('pointerleave', function () {
+      avatarShowcase.style.setProperty('--avatar-rx', '0deg');
+      avatarShowcase.style.setProperty('--avatar-ry', '0deg');
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Skill Progress Rings (renders numeric ratios when provided;
+     preserves dashed orbital ring for [REAL DATA])
+     --------------------------------------------------------- */
+  var RING_CIRCUMFERENCE = 2 * Math.PI * 30;
+
+  function parseSkillRatio(raw) {
+    if (!raw) return null;
+    var text = String(raw).trim();
+    if (/^\[.*\]$/.test(text)) return null;
+    var slash = text.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+    if (slash) {
+      var num = parseFloat(slash[1]);
+      var den = parseFloat(slash[2]);
+      if (den > 0) return Math.max(0, Math.min(1, num / den));
+    }
+    var pct = text.match(/^(\d+(?:\.\d+)?)\s*%?$/);
+    if (pct) {
+      return Math.max(0, Math.min(1, parseFloat(pct[1]) / 100));
+    }
+    return null;
+  }
+
+  $$('.skill-card').forEach(function (card) {
+    var ratio = parseSkillRatio(card.getAttribute('data-skill-progress'));
+    if (ratio === null) return;
+    var fill = $('.skill-ring__fill', card);
+    if (fill) {
+      fill.style.setProperty('--ring-offset', (RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2));
+    }
+  });
 
   /* ---------------------------------------------------------
      Scroll progress + navbar state + back to top
@@ -71,8 +196,7 @@
   }
 
   /* ---------------------------------------------------------
-     Mobile menu: owned by the existing site script (main.js).
-     This file only re-applies the icon state after it runs.
+     Mobile menu: owned by main.js; keep aria-expanded synced
      --------------------------------------------------------- */
   var mobileMenu = $('#mobileMenu');
   var burger = $('#burgerBtn');
@@ -138,6 +262,20 @@
         .observe(grid, { childList: true, subtree: true });
     }
   }
+
+  /* ---------------------------------------------------------
+     Projects empty/error state guard (R-27)
+     --------------------------------------------------------- */
+  window.addEventListener('load', function () {
+    var gridEl = $('#projectsGrid');
+    if (!gridEl) return;
+    if (!gridEl.querySelector('.project-card') && !gridEl.querySelector('.projects-empty')) {
+      var msg = doc.createElement('p');
+      msg.className = 'projects-empty';
+      msg.textContent = 'Belum ada proyek yang dapat ditampilkan saat ini. Coba muat ulang halaman atau hubungi lewat email.';
+      gridEl.appendChild(msg);
+    }
+  }, { once: true });
 
   /* ---------------------------------------------------------
      Counters
@@ -278,7 +416,9 @@
       { label: 'Skill', hint: 'Bagian', run: function () { goTo('#skills'); } },
       { label: 'Karya', hint: 'Bagian', run: function () { goTo('#projects'); } },
       { label: 'Kontak', hint: 'Bagian', run: function () { goTo('#contact'); } },
-      { label: 'Kembali ke atas', hint: 'Aksi', run: function () { window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      { label: 'Ganti tema (Terang / Gelap)', hint: 'Aksi', run: function () { if (themeToggle) themeToggle.click(); } },
+      { label: 'Jeda / Putar animasi avatar', hint: 'Aksi', run: function () { if (motionToggle) motionToggle.click(); } },
+      { label: 'Kembali ke atas', hint: 'Aksi', run: function () { window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }); } },
       { label: 'Salin email', hint: 'Aksi', run: function () { if (copyBtn) copyBtn.click(); } },
       { label: 'Buka GitHub', hint: 'Tautan', run: function () { window.open('https://github.com/01Z43X', '_blank', 'noopener'); } },
       { label: 'Buka Discord', hint: 'Tautan', run: function () { window.open('https://discord.gg/k5sW2RhJUQ', '_blank', 'noopener'); } },

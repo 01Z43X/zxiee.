@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zxiee — Roblox Developer &amp; Worldbuilder</title>
+  <title>Zxiee | Roblox Developer &amp; Worldbuilder</title>
   <meta name="description" content="Portofolio Zxiee, Roblox developer. Luau, level design, UI, dan sistem gameplay.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0B0D0C">
+  <meta name="theme-color" content="#110D10">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'self';">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0D0C'/%3E%3Cpath d='M10 10h12l-12 12h12' fill='none' stroke='%2363E6BE' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23110D10'/%3E%3Cpath d='M10 10h12l-12 12h12' fill='none' stroke='%23F49AC1' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,11 +37,20 @@
       <div class="navbar__tools">
         <button class="navbar__search" id="paletteOpen" type="button" aria-label="Buka pencarian cepat">
           <span>Cari</span>
-          <kbd id="paletteKbd">⌘K</kbd>
+          <kbd id="paletteKbd">Ctrl K</kbd>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti ke mode terang" aria-pressed="false">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
         <span class="navbar__status">Terbuka untuk proyek</span>
       </div>
-      <button class="navbar__burger" id="burgerBtn" aria-label="Buka menu" aria-expanded="false">
+      <button class="navbar__burger" id="burgerBtn" type="button" aria-label="Buka menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -85,11 +94,24 @@
             level design yang punya rasa, dan UI yang rapi di semua device.
           </p>
           <div class="hero__actions">
-            <a href="#projects" class="btn btn--primary">
-              Lihat karya
-              <span data-lucide="arrow-down-right"></span>
+            <a href="#projects" class="liquid-btn liquid-btn--primary" style="--w: 224px; --h: 56px; --tr: 16%;">
+              <span class="btn-text">Lihat karya</span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg class="svg" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path>
+                </svg>
+              </span>
+              <span class="circle-overlay" aria-hidden="true"></span>
             </a>
-            <a href="#contact" class="btn btn--ghost">Mulai proyek</a>
+            <a href="#contact" class="liquid-btn liquid-btn--ghost" style="--w: 210px; --h: 56px; --tr: 16%;">
+              <span class="btn-text">Mulai proyek</span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg class="svg" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path>
+                </svg>
+              </span>
+              <span class="circle-overlay" aria-hidden="true"></span>
+            </a>
           </div>
           <ul class="hero__facts">
             <li><span>Lokasi</span>Indonesia · GMT+7</li>
@@ -98,10 +120,29 @@
           </ul>
         </div>
 
-        <div class="hero__stage" aria-hidden="true">
-          <span class="stage-label stage-label--top">WORLD / 001</span>
-          <span class="stage-label stage-label--bottom">REALTIME / WEBGL</span>
-          <span class="stage-hint">Gerakkan kursor</span>
+        <div class="hero__stage">
+          <span class="stage-label stage-label--top" aria-hidden="true">AVATAR / ZXIEE</span>
+          <div class="avatar-showcase" id="avatarShowcase">
+            <div class="avatar-showcase__halo" aria-hidden="true"></div>
+            <div class="avatar-showcase__liquid" aria-hidden="true"></div>
+            <img
+              id="heroAvatar"
+              class="avatar-showcase__img"
+              src="images/avatar.png"
+              alt="Avatar Roblox Zxiee dengan tanduk bunga sakura, pita merah muda, dan gaun kotak-kotak hijau mint"
+              width="682"
+              height="1024"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </div>
+          <div class="stage-controls">
+            <button class="stage-motion-toggle" id="motionToggle" type="button" aria-pressed="false" aria-label="Jeda animasi avatar dan latar 3D">
+              <span class="stage-motion-toggle__label">Jeda gerak</span>
+            </button>
+            <span class="stage-hint" aria-hidden="true">Gerakkan kursor</span>
+          </div>
+          <span class="stage-label stage-label--bottom" aria-hidden="true">REALTIME / WEBGL</span>
         </div>
       </div>
 
@@ -115,7 +156,7 @@
       <figure class="world-strip__figure">
         <picture>
           <source srcset="images/hero-character.webp" type="image/webp">
-          <img id="heroCharacter" src="images/hero-character.png" alt="Kolase momen dari map Roblox, komunitas, dan karakter yang dibuat Zxiee" width="1983" height="793" fetchpriority="high" decoding="async">
+          <img id="heroCharacter" src="images/hero-character.png" alt="Kolase momen dari map Roblox, komunitas, dan karakter yang dibuat Zxiee" width="1983" height="793" loading="lazy" decoding="async">
         </picture>
         <figcaption class="world-strip__caption">
           <span class="world-strip__label">Di balik layar</span>
@@ -138,7 +179,7 @@
           <p class="about-lead reveal">
             Sejak mengenal Roblox Studio, saya belajar Luau secara mandiri, mengulik DataStore,
             module script, hingga membangun sistem combat dan UI custom. Bagi saya, game yang bagus
-            terasa seperti tempat sungguhan — bukan cuma kumpulan part dan script.
+            terasa seperti tempat sungguhan, bukan cuma kumpulan part dan script.
           </p>
           <p class="about-lead reveal">
             Setiap proyek adalah kesempatan untuk membuat sesuatu yang lebih rapi dari proyek
@@ -181,61 +222,116 @@
         <div class="section-heading reveal">
           <span class="section-tag"><span>02</span>Skill</span>
           <h2 class="section-title">Yang saya kerjakan, dari sistem sampai <em>detail kecil</em>.</h2>
+          <p class="section-desc">Setiap kemampuan disertai nomor skill, status tahap, dan slot lingkaran progres.</p>
         </div>
 
         <div class="skills-list">
-          <article class="skill-card skill-card--lead reveal">
-            <span class="skill-card__index">01</span>
+          <article class="skill-card skill-card--lead reveal" data-skill-progress="[REAL DATA]">
+            <div class="skill-ring-wrap" aria-label="Skill nomor 01, proses tahap belum diisi">
+              <svg class="skill-ring" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
+                <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
+                <circle class="skill-ring__fill" cx="36" cy="36" r="30"></circle>
+              </svg>
+              <span class="skill-card__index">01</span>
+            </div>
             <div class="skill-card__main">
               <h3 class="skill-card__title">Luau Scripting</h3>
               <p class="skill-card__desc">Server &amp; client script, module, OOP, event-driven system, dan state yang mudah dirawat.</p>
             </div>
-            <span class="skill-card__level">Fokus utama</span>
+            <div class="skill-card__meta">
+              <span class="skill-card__level">Fokus utama</span>
+              <span class="skill-card__stage">Tahap: [REAL DATA]</span>
+            </div>
           </article>
 
-          <article class="skill-card reveal">
-            <span class="skill-card__index">02</span>
+          <article class="skill-card reveal" data-skill-progress="[REAL DATA]">
+            <div class="skill-ring-wrap" aria-label="Skill nomor 02, proses tahap belum diisi">
+              <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
+                <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
+                <circle class="skill-ring__fill" cx="36" cy="36" r="30"></circle>
+              </svg>
+              <span class="skill-card__index">02</span>
+            </div>
             <div class="skill-card__main">
               <h3 class="skill-card__title">Building &amp; Modeling</h3>
               <p class="skill-card__desc">Low-poly sampai detail tinggi, dengan optimasi part untuk performa.</p>
             </div>
-            <span class="skill-card__level">Produksi</span>
+            <div class="skill-card__meta">
+              <span class="skill-card__level">Produksi</span>
+              <span class="skill-card__stage">Tahap: [REAL DATA]</span>
+            </div>
           </article>
 
-          <article class="skill-card reveal">
-            <span class="skill-card__index">03</span>
+          <article class="skill-card reveal" data-skill-progress="[REAL DATA]">
+            <div class="skill-ring-wrap" aria-label="Skill nomor 03, proses tahap belum diisi">
+              <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
+                <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
+                <circle class="skill-ring__fill" cx="36" cy="36" r="30"></circle>
+              </svg>
+              <span class="skill-card__index">03</span>
+            </div>
             <div class="skill-card__main">
               <h3 class="skill-card__title">UI / UX Design</h3>
               <p class="skill-card__desc">Custom GUI, animasi tween, dan layout yang tetap rapi di semua ukuran layar.</p>
             </div>
-            <span class="skill-card__level">Produksi</span>
+            <div class="skill-card__meta">
+              <span class="skill-card__level">Produksi</span>
+              <span class="skill-card__stage">Tahap: [REAL DATA]</span>
+            </div>
           </article>
 
-          <article class="skill-card reveal">
-            <span class="skill-card__index">04</span>
+          <article class="skill-card reveal" data-skill-progress="[REAL DATA]">
+            <div class="skill-ring-wrap" aria-label="Skill nomor 04, proses tahap belum diisi">
+              <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
+                <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
+                <circle class="skill-ring__fill" cx="36" cy="36" r="30"></circle>
+              </svg>
+              <span class="skill-card__index">04</span>
+            </div>
             <div class="skill-card__main">
               <h3 class="skill-card__title">DataStore &amp; Backend</h3>
               <p class="skill-card__desc">Save data, leaderboard, profile, dan session handling yang tahan edge case.</p>
             </div>
-            <span class="skill-card__level">Produksi</span>
+            <div class="skill-card__meta">
+              <span class="skill-card__level">Produksi</span>
+              <span class="skill-card__stage">Tahap: [REAL DATA]</span>
+            </div>
           </article>
 
-          <article class="skill-card reveal">
-            <span class="skill-card__index">05</span>
+          <article class="skill-card reveal" data-skill-progress="[REAL DATA]">
+            <div class="skill-ring-wrap" aria-label="Skill nomor 05, proses tahap belum diisi">
+              <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
+                <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
+                <circle class="skill-ring__fill" cx="36" cy="36" r="30"></circle>
+              </svg>
+              <span class="skill-card__index">05</span>
+            </div>
             <div class="skill-card__main">
               <h3 class="skill-card__title">Game Design</h3>
               <p class="skill-card__desc">Game loop, balancing, dan struktur progression yang jelas untuk pemain.</p>
             </div>
-            <span class="skill-card__level">Eksplorasi</span>
+            <div class="skill-card__meta">
+              <span class="skill-card__level">Eksplorasi</span>
+              <span class="skill-card__stage">Tahap: [REAL DATA]</span>
+            </div>
           </article>
 
-          <article class="skill-card reveal">
-            <span class="skill-card__index">06</span>
+          <article class="skill-card reveal" data-skill-progress="[REAL DATA]">
+            <div class="skill-ring-wrap" aria-label="Skill nomor 06, proses tahap belum diisi">
+              <svg class="skill-ring" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
+                <circle class="skill-ring__track" cx="36" cy="36" r="30"></circle>
+                <circle class="skill-ring__fill" cx="36" cy="36" r="30"></circle>
+              </svg>
+              <span class="skill-card__index">06</span>
+            </div>
             <div class="skill-card__main">
               <h3 class="skill-card__title">Kolaborasi Tim</h3>
               <p class="skill-card__desc">Kerja bareng builder, artist, dan komposer lewat Git, Trello, dan review bersama.</p>
             </div>
-            <span class="skill-card__level">Sehari-hari</span>
+            <div class="skill-card__meta">
+              <span class="skill-card__level">Sehari-hari</span>
+              <span class="skill-card__stage">Tahap: [REAL DATA]</span>
+            </div>
           </article>
         </div>
       </div>
@@ -271,7 +367,7 @@
           <h2 class="section-title">Mau bangun sesuatu <em>bersama?</em></h2>
           <p class="section-desc">
             Terbuka untuk kolaborasi, freelance, atau diskusi soal ide game-mu.
-            Biasanya saya balas dalam 1–2 hari.
+            Biasanya saya balas dalam 1-2 hari.
           </p>
 
           <div class="contact-links">
@@ -307,11 +403,16 @@
             <label for="message">Pesan</label>
             <textarea id="message" name="message" rows="5" placeholder="Ceritakan proyekmu, target, dan timeline-nya." required></textarea>
           </div>
-          <button type="submit" class="btn btn--primary btn--full">
-            Kirim pesan
-            <span data-lucide="send"></span>
+          <button type="submit" class="liquid-btn liquid-btn--primary liquid-btn--full" style="--w: 100%; --h: 56px; --tr: 12%;">
+            <span class="btn-text">Kirim pesan</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg class="svg" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+                <path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path>
+              </svg>
+            </span>
+            <span class="circle-overlay" aria-hidden="true"></span>
           </button>
-          <p class="form-note" id="formNote" role="status">Form demo — belum terhubung ke server. Untuk pesan nyata, tulis ke ozkae004@gmail.com.</p>
+          <p class="form-note" id="formNote" role="status">Form demo: belum terhubung ke server. Untuk pesan nyata, tulis ke ozkae004@gmail.com.</p>
         </form>
       </div>
     </section>
@@ -334,11 +435,11 @@
   <div class="project-modal" id="projectModal" aria-hidden="true">
     <div class="project-modal__backdrop" id="modalBackdrop"></div>
     <div class="project-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="project-modal__close" id="modalClose" aria-label="Tutup detail">
-        <span data-lucide="x"></span>
+      <button class="project-modal__close" id="modalClose" type="button" aria-label="Tutup detail">
+        <span data-lucide="x" aria-hidden="true"></span>
       </button>
       <div class="project-modal__media">
-        <img id="modalImage" src="" alt="">
+        <img id="modalImage" src="" alt="" width="800" height="500">
         <div class="project-modal__media-tag" id="modalCategory">SCRIPTING</div>
       </div>
       <div class="project-modal__body">
@@ -348,26 +449,31 @@
         <div class="project-modal__meta">
           <div class="meta-block">
             <span class="meta-block__label">Peran</span>
-            <span class="meta-block__value" id="modalRole">—</span>
+            <span class="meta-block__value" id="modalRole">-</span>
           </div>
           <div class="meta-block">
             <span class="meta-block__label">Genre</span>
-            <span class="meta-block__value" id="modalgenre">—</span>
+            <span class="meta-block__value" id="modalgenre">-</span>
           </div>
           <div class="meta-block">
             <span class="meta-block__label">Tahun</span>
-            <span class="meta-block__value" id="modalYear">—</span>
+            <span class="meta-block__value" id="modalYear">-</span>
           </div>
         </div>
         <ul class="project-modal__highlights" id="modalHighlights"></ul>
         <div class="project-modal__actions">
-          <a href="#" id="modalLink" target="_blank" rel="noopener" class="btn btn--primary">
-            Mainkan di Roblox
-            <span data-lucide="external-link"></span>
+          <a href="#" id="modalLink" target="_blank" rel="noopener" class="liquid-btn liquid-btn--primary" style="--w: 224px; --h: 50px; --tr: 16%;">
+            <span class="btn-text">Mainkan di Roblox</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg class="svg" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+                <path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"></path>
+              </svg>
+            </span>
+            <span class="circle-overlay" aria-hidden="true"></span>
           </a>
           <div class="project-modal__nav">
-            <button id="modalPrev" type="button" aria-label="Proyek sebelumnya"><span data-lucide="chevron-left"></span></button>
-            <button id="modalNext" type="button" aria-label="Proyek berikutnya"><span data-lucide="chevron-right"></span></button>
+            <button id="modalPrev" type="button" aria-label="Proyek sebelumnya"><span data-lucide="chevron-left" aria-hidden="true"></span></button>
+            <button id="modalNext" type="button" aria-label="Proyek berikutnya"><span data-lucide="chevron-right" aria-hidden="true"></span></button>
           </div>
         </div>
       </div>
