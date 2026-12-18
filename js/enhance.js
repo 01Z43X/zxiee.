@@ -77,48 +77,91 @@
   }
 
   /* ---------------------------------------------------------
-     3D Avatar Motion Toggle + Touch Pinch-Zoom & Drag/Swipe (R-39)
+     3D Avatar (Depth Shadow + Silhouette Shine + Touch Zoom/Swipe)
      --------------------------------------------------------- */
+  var heroSection = $('#home');
   var heroStage = $('#heroStage');
   var avatarShowcase = $('#avatarShowcase');
+  var a3dZoom = $('#a3dZoom');
+  var a3dBody = $('#a3dBody');
+  var a3dDepth = $('#a3dDepth');
+  var a3dMain = $('#heroAvatar');
+  var a3dShine = $('#a3dShine');
   var motionToggle = $('#motionToggle');
   var motionLabel = $('.stage-motion-toggle__label', motionToggle);
   var motionPaused = false;
   var avatarZoom = 1;
-  var avatarTx = 0;
-  var avatarTy = 0;
-  var avatarRx = 0;
-  var avatarRy = 0;
-  var avatarFrame = 0;
+  var MAX_TILT = 18;
+  var moveRaf = 0;
+  var pendingPoint = null;
 
   function clamp(val, min, max) {
     return Math.max(min, Math.min(max, val));
   }
 
-  function commitAvatarTransform() {
-    avatarFrame = 0;
-    if (!avatarShowcase) return;
-    avatarShowcase.style.setProperty('--avatar-tx', avatarTx.toFixed(1) + 'px');
-    avatarShowcase.style.setProperty('--avatar-ty', avatarTy.toFixed(1) + 'px');
-    avatarShowcase.style.setProperty('--avatar-rx', avatarRx.toFixed(2) + 'deg');
-    avatarShowcase.style.setProperty('--avatar-ry', avatarRy.toFixed(2) + 'deg');
-    avatarShowcase.style.setProperty('--avatar-zoom', avatarZoom.toFixed(3));
+  function syncAvatarAsset() {
+    if (!a3dMain) return;
+    var resolved = a3dMain.currentSrc || a3dMain.getAttribute('src') || 'images/avatar.png';
+    if (a3dDepth && a3dDepth.getAttribute('src') !== resolved) {
+      a3dDepth.src = resolved;
+    }
+    if (a3dShine) {
+      a3dShine.style.setProperty('--img', 'url("' + resolved + '")');
+    }
   }
 
-  function scheduleAvatarTransform() {
-    if (avatarFrame) return;
-    avatarFrame = window.requestAnimationFrame(commitAvatarTransform);
+  if (a3dMain) {
+    if (a3dMain.complete) syncAvatarAsset();
+    a3dMain.addEventListener('load', syncAvatarAsset);
+  }
+
+  function applyZoom() {
+    if (a3dZoom) {
+      a3dZoom.style.setProperty('--avatar-zoom', avatarZoom.toFixed(3));
+    }
+  }
+
+  function moveAvatar(x, y) {
+    if (!avatarShowcase || !a3dBody || motionPaused || reduced.matches) return;
+    pendingPoint = { x: x, y: y };
+    if (moveRaf) return;
+    moveRaf = window.requestAnimationFrame(function () {
+      moveRaf = 0;
+      if (!pendingPoint || motionPaused) return;
+      var r = avatarShowcase.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var px = clamp((pendingPoint.x - r.left) / r.width - 0.5, -0.75, 0.75);
+      var py = clamp((pendingPoint.y - r.top) / r.height - 0.5, -0.75, 0.75);
+      a3dBody.classList.remove('idle');
+      a3dBody.style.setProperty('--ry', (px * MAX_TILT * 2).toFixed(2) + 'deg');
+      a3dBody.style.setProperty('--rx', (-py * MAX_TILT * 2).toFixed(2) + 'deg');
+      if (a3dShine) {
+        a3dShine.style.setProperty('--mx', ((px + 0.5) * 100).toFixed(1) + '%');
+        a3dShine.style.setProperty('--my', ((py + 0.5) * 100).toFixed(1) + '%');
+      }
+    });
   }
 
   function resetAvatarPose(resetZoom) {
-    if (!avatarShowcase) return;
-    avatarShowcase.classList.remove('is-interacting');
-    avatarTx = 0;
-    avatarTy = 0;
-    avatarRx = 0;
-    avatarRy = 0;
-    if (resetZoom) avatarZoom = 1;
-    commitAvatarTransform();
+    if (moveRaf) {
+      window.cancelAnimationFrame(moveRaf);
+      moveRaf = 0;
+    }
+    pendingPoint = null;
+    if (avatarShowcase) avatarShowcase.classList.remove('is-interacting');
+    if (a3dBody) {
+      a3dBody.style.setProperty('--rx', '0deg');
+      a3dBody.style.setProperty('--ry', '0deg');
+      if (!reduced.matches) a3dBody.classList.add('idle');
+    }
+    if (a3dShine) {
+      a3dShine.style.setProperty('--mx', '50%');
+      a3dShine.style.setProperty('--my', '25%');
+    }
+    if (resetZoom) {
+      avatarZoom = 1;
+      applyZoom();
+    }
   }
 
   function setMotionPaused(paused) {
@@ -146,7 +189,7 @@
     }, { threshold: 0.02 }).observe(heroStage);
   }
 
-  if (heroStage && avatarShowcase) {
+  if (heroStage && avatarShowcase && a3dBody) {
     var touchState = {
       mode: '',
       startX: 0,
@@ -155,9 +198,6 @@
       baseZoom: 1,
       lastTapTime: 0
     };
-    var mouseDragging = false;
-    var dragStartX = 0;
-    var dragStartY = 0;
 
     function getTouchDistance(t1, t2) {
       var dx = t2.clientX - t1.clientX;
@@ -202,7 +242,7 @@
         var dist = getTouchDistance(event.touches[0], event.touches[1]);
         avatarZoom = clamp(touchState.baseZoom * (dist / touchState.startDist), 0.72, 2.25);
         avatarShowcase.classList.add('is-interacting');
-        scheduleAvatarTransform();
+        applyZoom();
         return;
       }
       if (event.touches.length === 1 && (touchState.mode === 'pending' || touchState.mode === 'drag')) {
@@ -220,11 +260,7 @@
         }
         if (touchState.mode === 'drag') {
           event.preventDefault();
-          avatarTx = clamp(dx * 0.36, -54, 54);
-          avatarTy = clamp(dy * 0.14, -18, 18);
-          avatarRy = clamp(dx * 0.24, -34, 34);
-          avatarRx = clamp(-dy * 0.12, -16, 16);
-          scheduleAvatarTransform();
+          moveAvatar(t.clientX, t.clientY);
         }
       }
     }, { passive: false });
@@ -239,6 +275,7 @@
       if (!event.touches || event.touches.length === 0) {
         touchState.mode = '';
         avatarZoom = clamp(avatarZoom, 0.8, 2.15);
+        applyZoom();
         resetAvatarPose(false);
       }
     }
@@ -247,39 +284,14 @@
     avatarShowcase.addEventListener('touchcancel', finishTouch, { passive: true });
 
     if (finePointer) {
-      avatarShowcase.addEventListener('pointerdown', function (event) {
-        if (event.pointerType !== 'mouse' || event.button !== 0) return;
-        mouseDragging = true;
-        dragStartX = event.clientX;
-        dragStartY = event.clientY;
-        avatarShowcase.classList.add('is-interacting');
-        if (avatarShowcase.setPointerCapture) {
-          try { avatarShowcase.setPointerCapture(event.pointerId); } catch (err) { /* ignore */ }
-        }
-      });
+      var mouseMoveScope = heroSection || heroStage;
+      mouseMoveScope.addEventListener('mousemove', function (event) {
+        moveAvatar(event.clientX, event.clientY);
+      }, { passive: true });
 
-      avatarShowcase.addEventListener('pointermove', function (event) {
-        if (!mouseDragging) return;
-        var dx = event.clientX - dragStartX;
-        var dy = event.clientY - dragStartY;
-        avatarTx = clamp(dx * 0.36, -54, 54);
-        avatarTy = clamp(dy * 0.14, -18, 18);
-        avatarRy = clamp(dx * 0.24, -34, 34);
-        avatarRx = clamp(-dy * 0.12, -16, 16);
-        scheduleAvatarTransform();
-      });
-
-      function endMouseDrag(event) {
-        if (!mouseDragging) return;
-        mouseDragging = false;
-        if (avatarShowcase.releasePointerCapture && event && event.pointerId !== undefined) {
-          try { avatarShowcase.releasePointerCapture(event.pointerId); } catch (err) { /* ignore */ }
-        }
+      mouseMoveScope.addEventListener('mouseleave', function () {
         resetAvatarPose(false);
-      }
-
-      avatarShowcase.addEventListener('pointerup', endMouseDrag);
-      avatarShowcase.addEventListener('pointercancel', endMouseDrag);
+      });
 
       avatarShowcase.addEventListener('dblclick', function () {
         resetAvatarPose(true);
@@ -289,26 +301,8 @@
         if (!event.ctrlKey) return;
         event.preventDefault();
         avatarZoom = clamp(avatarZoom - event.deltaY * 0.004, 0.78, 2.15);
-        scheduleAvatarTransform();
+        applyZoom();
       }, { passive: false });
-
-      if (!reduced.matches) {
-        heroStage.addEventListener('pointermove', function (event) {
-          if (motionPaused || mouseDragging || reduced.matches) return;
-          if (event.pointerType && event.pointerType !== 'mouse') return;
-          var rect = avatarShowcase.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          var px = clamp((event.clientX - rect.left) / rect.width, -0.6, 1.6);
-          var py = clamp((event.clientY - rect.top) / rect.height, -0.6, 1.6);
-          avatarRx = (py - 0.5) * -10;
-          avatarRy = (px - 0.5) * 14;
-          scheduleAvatarTransform();
-        }, { passive: true });
-
-        heroStage.addEventListener('pointerleave', function () {
-          if (!mouseDragging) resetAvatarPose(false);
-        });
-      }
     }
   }
 

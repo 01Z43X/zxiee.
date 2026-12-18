@@ -653,128 +653,89 @@ button:disabled,
   padding: 8px 0 12px;
 }
 
-.avatar-3d {
+.avatar3d {
+  --w: clamp(300px, 37vw, 480px);
   position: relative;
-  width: clamp(300px, 37vw, 480px);
-  aspect-ratio: 682 / 1024;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1200px;
+  width: var(--w);
+  aspect-ratio: 2 / 3;
+  margin: auto;
+  perspective: 1100px;
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
-  cursor: grab;
-}
-.avatar-3d.is-interacting {
-  cursor: grabbing;
 }
 
-.avatar-3d__aura {
-  position: absolute;
-  inset: 4% -4% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, var(--avatar-aura) 0%, rgba(232, 166, 194, 0.08) 44%, transparent 72%);
-  z-index: 0;
-  pointer-events: none;
-  transform: translate3d(calc(var(--avatar-tx, 0px) * 0.35 + var(--avatar-ry, 0) * -0.5px), calc(var(--avatar-rx, 0) * 0.5px), 0) scale(var(--avatar-zoom, 1));
-  transition: transform 0.55s cubic-bezier(0.22, 1.2, 0.36, 1);
+.avatar3d__zoom {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: scale(var(--avatar-zoom, 1));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.avatar3d.is-interacting .avatar3d__zoom {
+  transition: none;
 }
 
-.avatar-3d__rig {
+.avatar3d__body {
   position: relative;
-  z-index: 2;
   width: 100%;
   height: 100%;
-  transform-origin: center 52%;
-  transform: translate3d(var(--avatar-tx, 0px), var(--avatar-ty, 0px), 0) rotateX(var(--avatar-rx, 0deg)) rotateY(var(--avatar-ry, 0deg)) scale(var(--avatar-zoom, 1));
-  transition: transform 0.55s cubic-bezier(0.22, 1.2, 0.36, 1);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease-out;
+  will-change: transform;
 }
-.avatar-3d.is-interacting .avatar-3d__rig,
-.avatar-3d.is-interacting .avatar-3d__aura {
-  transition: none;
+.avatar3d__body.idle {
+  animation: a3d-float 6s ease-in-out infinite;
 }
-
-.avatar-3d__rig picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.avatar-3d__img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  -webkit-user-drag: none;
-  user-select: none;
-  pointer-events: none;
-  animation: avatar3DEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, avatar3DFloat 6.4s ease-in-out 0.9s infinite;
-}
-
-.avatar-3d__floor {
-  position: absolute;
-  left: 50%;
-  bottom: 2%;
-  width: 58%;
-  height: 28px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(14, 11, 13, 0.42), transparent 72%);
-  transform: translate3d(calc(-50% + var(--avatar-tx, 0px) * 0.65), 0, 0) scale(calc(0.92 + var(--avatar-zoom, 1) * 0.08));
-  z-index: 1;
-  pointer-events: none;
-  animation: floorShadowPulse 6.4s ease-in-out 0.9s infinite;
-  transition: transform 0.55s cubic-bezier(0.22, 1.2, 0.36, 1);
-}
-.avatar-3d.is-interacting .avatar-3d__floor {
-  transition: none;
-}
-:root[data-theme="light"] .avatar-3d__floor {
-  background: radial-gradient(ellipse at center, rgba(89, 74, 81, 0.22), transparent 72%);
-}
-
-.hero__stage.is-motion-paused .avatar-3d__img,
-.hero__stage.is-motion-paused .avatar-3d__floor,
-.hero__stage.is-offscreen .avatar-3d__img,
-.hero__stage.is-offscreen .avatar-3d__floor {
+.hero__stage.is-motion-paused .avatar3d__body.idle,
+.hero__stage.is-offscreen .avatar3d__body.idle {
   animation-play-state: paused;
 }
 
-@keyframes avatar3DEnter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 28px, -40px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+@keyframes a3d-float {
+  0%, 100% { transform: translateY(0) rotateY(-9deg); }
+  50%      { transform: translateY(-12px) rotateY(9deg); }
 }
 
-@keyframes avatar3DFloat {
-  0%, 100% {
-    transform: translate3d(-4px, 0px, 0) rotateY(-4.5deg) rotateX(1deg) rotateZ(-0.6deg);
-  }
-  25% {
-    transform: translate3d(0px, -10px, 12px) rotateY(0deg) rotateX(-1deg) rotateZ(0.3deg);
-  }
-  50% {
-    transform: translate3d(4px, -4px, 16px) rotateY(4.5deg) rotateX(0.8deg) rotateZ(0.6deg);
-  }
-  75% {
-    transform: translate3d(0px, -12px, 10px) rotateY(0deg) rotateX(-1.2deg) rotateZ(-0.3deg);
-  }
+.avatar3d__body picture,
+.avatar3d img,
+.avatar3d__shine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.avatar3d__body picture {
+  display: block;
+  transform: translateZ(30px);
 }
 
-@keyframes floorShadowPulse {
-  0%, 100% {
-    opacity: 0.85;
-  }
-  25%, 75% {
-    opacity: 0.58;
-  }
-  50% {
-    opacity: 0.78;
-  }
+/* Bayangan lembut di belakang (tanpa garis), memberi kesan kedalaman */
+.avatar3d__depth {
+  transform: translateZ(-50px) scale(1.02);
+  filter: blur(14px) brightness(0.55) saturate(1.4);
+  opacity: 0.4;
+}
+:root[data-theme="light"] .avatar3d__depth {
+  opacity: 0.24;
+}
+
+.avatar3d__main {
+  filter: contrast(1.04) saturate(1.1);
+}
+
+/* Kilau mengikuti kursor/sentuhan, bentuknya mengikuti siluet avatar */
+.avatar3d__shine {
+  transform: translateZ(32px);
+  mix-blend-mode: soft-light;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 25%), rgba(255, 255, 255, 0.9), transparent 50%);
+  -webkit-mask: var(--img) center / contain no-repeat;
+          mask: var(--img) center / contain no-repeat;
 }
 
 .stage-controls {
@@ -1665,7 +1626,7 @@ button:disabled,
   .project-modal__panel { grid-template-columns: 1fr; max-height: 90vh; }
   .project-modal__media { min-height: 240px; max-height: 300px; }
 
-  .avatar-3d { width: clamp(270px, 42vw, 380px); }
+  .avatar3d { --w: clamp(270px, 42vw, 380px); }
 }
 
 @media (max-width: 760px) {
@@ -1692,7 +1653,7 @@ button:disabled,
   .hero-shell { grid-template-columns: 1fr; gap: 32px; }
   .hero { max-width: 100%; }
   .hero__stage { padding: 8px 0; }
-  .avatar-3d { width: min(300px, 78vw); }
+  .avatar3d { --w: min(300px, 78vw); }
 
   .hero__title { font-size: clamp(2.25rem, 10vw, 3.4rem); }
   .hero__subtitle { max-width: 100%; }
@@ -1774,5 +1735,6 @@ button:disabled,
   }
   .reveal { opacity: 1; transform: none; }
   .project-card,
-  .avatar-3d__rig { transform: none !important; }
+  .avatar3d__body { transform: none !important; }
+  .avatar3d__body.idle { animation: none; }
 }
