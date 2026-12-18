@@ -77,19 +77,15 @@
   }
 
   /* ---------------------------------------------------------
-     3D Avatar (Depth Shadow + Silhouette Shine + Touch Zoom/Swipe)
+     3D Avatar (Pre-baked Depth + Silhouette Shine + Touch Zoom/Swipe)
      --------------------------------------------------------- */
   var heroSection = $('#home');
   var heroStage = $('#heroStage');
   var avatarShowcase = $('#avatarShowcase');
   var a3dZoom = $('#a3dZoom');
   var a3dBody = $('#a3dBody');
-  var a3dDepth = $('#a3dDepth');
   var a3dMain = $('#heroAvatar');
   var a3dShine = $('#a3dShine');
-  var motionToggle = $('#motionToggle');
-  var motionLabel = $('.stage-motion-toggle__label', motionToggle);
-  var motionPaused = false;
   var avatarZoom = 1;
   var MAX_TILT = 18;
   var moveRaf = 0;
@@ -99,20 +95,15 @@
     return Math.max(min, Math.min(max, val));
   }
 
-  function syncAvatarAsset() {
-    if (!a3dMain) return;
+  function syncAvatarMask() {
+    if (!a3dMain || !a3dShine) return;
     var resolved = a3dMain.currentSrc || a3dMain.getAttribute('src') || 'images/avatar.png';
-    if (a3dDepth && a3dDepth.getAttribute('src') !== resolved) {
-      a3dDepth.src = resolved;
-    }
-    if (a3dShine) {
-      a3dShine.style.setProperty('--img', 'url("' + resolved + '")');
-    }
+    a3dShine.style.setProperty('--img', 'url("' + resolved + '")');
   }
 
   if (a3dMain) {
-    if (a3dMain.complete) syncAvatarAsset();
-    a3dMain.addEventListener('load', syncAvatarAsset);
+    if (a3dMain.complete) syncAvatarMask();
+    a3dMain.addEventListener('load', syncAvatarMask);
   }
 
   function applyZoom() {
@@ -122,12 +113,12 @@
   }
 
   function moveAvatar(x, y) {
-    if (!avatarShowcase || !a3dBody || motionPaused || reduced.matches) return;
+    if (!avatarShowcase || !a3dBody || reduced.matches) return;
     pendingPoint = { x: x, y: y };
     if (moveRaf) return;
     moveRaf = window.requestAnimationFrame(function () {
       moveRaf = 0;
-      if (!pendingPoint || motionPaused) return;
+      if (!pendingPoint) return;
       var r = avatarShowcase.getBoundingClientRect();
       if (!r.width || !r.height) return;
       var px = clamp((pendingPoint.x - r.left) / r.width - 0.5, -0.75, 0.75);
@@ -162,23 +153,6 @@
       avatarZoom = 1;
       applyZoom();
     }
-  }
-
-  function setMotionPaused(paused) {
-    motionPaused = Boolean(paused);
-    if (heroStage) heroStage.classList.toggle('is-motion-paused', motionPaused);
-    if (motionToggle) {
-      motionToggle.setAttribute('aria-pressed', motionPaused ? 'true' : 'false');
-      motionToggle.setAttribute('aria-label', motionPaused ? 'Putar animasi avatar' : 'Jeda animasi avatar');
-    }
-    if (motionLabel) motionLabel.textContent = motionPaused ? 'Putar gerak' : 'Jeda gerak';
-    if (motionPaused) resetAvatarPose(true);
-  }
-
-  if (motionToggle) {
-    motionToggle.addEventListener('click', function () {
-      setMotionPaused(!motionPaused);
-    });
   }
 
   if (heroStage && hasIO) {
@@ -802,7 +776,6 @@
       { label: 'Karya', hint: 'Bagian', run: function () { goTo('#projects'); } },
       { label: 'Kontak', hint: 'Bagian', run: function () { goTo('#contact'); } },
       { label: 'Ganti tema (Terang / Gelap)', hint: 'Aksi', run: function () { if (themeToggle) themeToggle.click(); } },
-      { label: 'Jeda / Putar animasi avatar', hint: 'Aksi', run: function () { if (motionToggle) motionToggle.click(); } },
       { label: 'Kembali ke atas', hint: 'Aksi', run: function () { window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }); } },
       { label: 'Salin email', hint: 'Aksi', run: function () { if (copyBtn) copyBtn.click(); } },
       { label: 'Buka GitHub', hint: 'Tautan', run: function () { window.open('https://github.com/01Z43X', '_blank', 'noopener'); } },
