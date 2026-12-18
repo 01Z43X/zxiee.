@@ -7,7 +7,7 @@
       "image": "images/projects/project-1.jpg",
       "shortDesc": "Relapse Danau Fantasy adalah map hangout bertema fantasy.",
       "desc": "Relapse Danau Fantasy adalah proyek map hangout dengan tema danau fantasy yang sedang dalam tahap BETA. Fokus utama saya adalah menciptakan atmosfer magis lewat desain lingkungan, lighting dinamis, dan interaksi sederhana seperti day-night cycle.",
-      "role": "MAP",
+      "role": "SOLD",
       "genre": "Sosial, Fantasy, Hangout",
       "year": "2026",
       "stack": [
@@ -46,12 +46,12 @@
     },
     {
       "title": "Kampung passobis",
-      "status": "Rilis",
+      "status": "Selesai",
       "category": "Map Rilis",
       "image": "images/projects/project-3.jpg",
       "shortDesc": "Kampung Passobis adalah map hangout nuansa kampung indonesia",
       "desc": "Kampung passobis adalah map hangout dengan tema kampung indonesia yang memiliki fitur cocok untuk bersosialisasi dan bermain santai. Saya bertanggung jawab untuk merancang dan membangun lingkungan kampung yang kaya akan detail, termasuk rumah tradisional, jalan setapak, dan area interaktif seperti warung kopi dan lapangan bermain.",
-      "role": "MAP DIJUAL",
+      "role": "SOLD",
       "genre": "Sosial, Hangout",
       "year": "2026",
       "stack": [
@@ -85,17 +85,16 @@
         "Menggunakan modular building untuk efisiensi pembangunan",
         "Detail interior seperti kursi, podium, dan dekorasi sesuai tema",
         "Optimasi bangunan agar ringan dan lancar di Roblox Studio"
-      ],
-      "link": ""
+      ]
     },
     {
       "title": "TANAH HITAM",
-      "status": "Rilis",
-      "category": "Map Rilis",
+      "status": "Selesai",
+      "category": "Jasa Joki",
       "image": "images/projects/project-5.jpg",
       "shortDesc": "Tanah Hitam adalah map dugem dengan outdoor club, bar.",
       "desc": "Tanah Hitam adalah map dugem dengan outdoor club, bar, dan area lounge. Saya bertanggung jawab untuk membangun lingkungan yang realistis dan menarik, termasuk pencahayaan dinamis, tekstur PBR, dan detail interior yang mendukung suasana malam hari.",
-      "role": "World Builder",
+      "role": "SOLD",
       "genre": "Sosial, Dugem",
       "year": "2026",
       "stack": [
@@ -131,6 +130,28 @@
         "Efek cuaca dinamis untuk pengalaman yang lebih imersif"
       ],
       "link": "https://www.roblox.com/id/games/6152705342/Bukit-HTS"
+    },
+    {
+      "title": "SISI LAIN",
+      "status": "Rilis",
+      "category": "Map Rilis",
+      "image": "images/projects/RobloxScreenShot20261210_001555176.png",
+      "shortDesc": "Sisi lain adalah sebuah map club",
+      "desc": "Sisi lain adalah sebuah map club yang bernuansa modren dan estetik",
+      "role": "SOLD",
+      "genre": "Sosial, Club, Hiburan",
+      "year": "2026",
+      "stack": [
+        "Sosial",
+        "Club",
+        "Hiburan"
+      ],
+      "highlights": [
+        "Tempat estetik",
+        "SPOT Foto yang estetik",
+        "Memiliki 500 Playlist lagu"
+      ],
+      "link": "https://www.roblox.com/share?code=ecfac90cf47d03438517586a5119602c&type=ExperienceDetails&stamp=1797568639578"
     }
   ]
 }
