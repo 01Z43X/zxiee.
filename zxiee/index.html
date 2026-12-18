@@ -113,24 +113,27 @@
         </div>
 
         <div class="hero__stage" id="heroStage">
-          <div class="avatar-3d" id="avatarShowcase">
-            <div class="avatar-3d__aura" aria-hidden="true"></div>
-            <div class="avatar-3d__rig">
-              <picture>
-                <source srcset="images/avatar.webp" type="image/webp">
-                <img
-                  id="heroAvatar"
-                  class="avatar-3d__img"
-                  src="images/avatar.png"
-                  alt="Avatar Roblox Zxiee dengan tanduk bunga sakura, pita merah muda, dan gaun kotak-kotak hijau mint"
-                  width="682"
-                  height="1024"
-                  fetchpriority="high"
-                  decoding="async"
-                >
-              </picture>
+          <div class="avatar3d" id="avatarShowcase">
+            <div class="avatar3d__zoom" id="a3dZoom">
+              <div class="avatar3d__body idle" id="a3dBody">
+                <img class="avatar3d__depth" id="a3dDepth" alt="" aria-hidden="true" decoding="async">
+                <picture>
+                  <source srcset="images/avatar.webp" type="image/webp">
+                  <img
+                    id="heroAvatar"
+                    class="avatar3d__main"
+                    src="images/avatar.png"
+                    alt="Avatar Roblox Zxiee dengan tanduk bunga sakura, pita merah muda, dan gaun kotak-kotak hijau mint"
+                    width="682"
+                    height="1024"
+                    fetchpriority="high"
+                    decoding="async"
+                    draggable="false"
+                  >
+                </picture>
+                <div class="avatar3d__shine" id="a3dShine" aria-hidden="true"></div>
+              </div>
             </div>
-            <div class="avatar-3d__floor" aria-hidden="true"></div>
           </div>
           <div class="stage-controls">
             <button class="lg-glass lg-btn lg-btn--compact" id="motionToggle" type="button" aria-pressed="false" aria-label="Jeda animasi avatar">
