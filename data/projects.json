@@ -3,7 +3,6 @@
     {
       "title": "Relapse Danau Fantasy",
       "status": "Terjual",
-      "price": "",
       "category": "Map Rilis",
       "image": "images/projects/project-1.jpg",
       "shortDesc": "Map hangout bernuansa danau fantasy dengan pencahayaan malam.",
@@ -26,7 +25,6 @@
     {
       "title": "Ngaji Santri",
       "status": "Rilis",
-      "price": "",
       "category": "Map Rilis",
       "image": "images/projects/project-2.jpg",
       "shortDesc": "Map dakwah dan edukasi bernuansa masjid tradisional.",
@@ -49,7 +47,6 @@
     {
       "title": "Kampung passobis",
       "status": "Terjual",
-      "price": "",
       "category": "Map Rilis",
       "image": "images/projects/project-3.jpg",
       "shortDesc": "Map hangout bernuansa kampung Indonesia lengkap dengan warung dan sawah.",
@@ -72,7 +69,6 @@
     {
       "title": "Building Forum kajian",
       "status": "Joki",
-      "price": "",
       "category": "Building",
       "image": "images/projects/project-4.jpg",
       "shortDesc": "Jasa joki building bangunan forum kajian sesuai permintaan klien.",
@@ -89,14 +85,12 @@
         "Susunan part modular agar pengerjaan rapi dan mudah diedit ulang",
         "Detail kursi, podium, dan dekorasi ruang kajian",
         "Optimasi jumlah part supaya tetap ringan di Roblox Studio"
-      ],
-      "link": ""
+      ]
     },
     {
       "title": "TANAH HITAM",
       "status": "Terjual",
-      "price": "",
-      "category": "Jasa Joki",
+      "category": "Map Rilis",
       "image": "images/projects/project-5.jpg",
       "shortDesc": "Map outdoor club dengan area bar, lounge, dan panggung DJ.",
       "desc": "Map hangout malam dengan konsep outdoor club, bar, dan area lounge yang menonjolkan pencahayaan panggung serta tekstur PBR.",
@@ -118,7 +112,6 @@
     {
       "title": "Bukit HTS",
       "status": "Rilis",
-      "price": "",
       "category": "Map Rilis",
       "image": "images/projects/project-6.jpg",
       "shortDesc": "Map gunung dengan jalur mendaki dan area perkemahan.",
@@ -141,7 +134,6 @@
     {
       "title": "SISI LAIN",
       "status": "Terjual",
-      "price": "",
       "category": "Map Rilis",
       "image": "images/projects/RobloxScreenShot20261210_001555176.png",
       "shortDesc": "Map club modern dengan banyak spot foto dan 500 playlist lagu.",
