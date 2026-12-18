@@ -472,9 +472,13 @@
      --------------------------------------------------------- */
   var allProjectsMeta = [];
 
-  function snapshotProjectsCatalog(root) {
+  function snapshotProjectsCatalog(root, force) {
     var cards = $$('.project-card', root);
-    if (!cards.length || allProjectsMeta.length >= cards.length) return;
+    if (!force && (!cards.length || allProjectsMeta.length >= cards.length)) return;
+    if (force && !cards.length) {
+      allProjectsMeta = [];
+      return;
+    }
     allProjectsMeta = cards.map(function (card) {
       var title = $('.project-card__title', card);
       var tag = $('.project-card__tag', card);
@@ -488,6 +492,13 @@
       };
     }).filter(function (p) { return p.title; });
   }
+
+  doc.addEventListener('zxiee:projects-updated', function (event) {
+    var detail = event && event.detail;
+    if (detail && detail.filter === 'all') {
+      snapshotProjectsCatalog(doc, true);
+    }
+  });
 
   function upgradeProjectCards(root) {
     $$('.project-card__arrow', root).forEach(function (el) {
@@ -663,6 +674,7 @@
     var counterObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
+        entry.target.dataset.counted = '1';
         runCounter(entry.target);
         counterObserver.unobserve(entry.target);
       });
@@ -672,6 +684,17 @@
       counterObserver.observe(el);
     });
   }
+
+  doc.addEventListener('zxiee:about-updated', function () {
+    $$('.stat-card__number[data-count]').forEach(function (el) {
+      if (el.dataset.counted === '1') {
+        var target = parseFloat(el.dataset.count);
+        var suffix = el.dataset.suffix || '';
+        var decimals = (String(el.dataset.count).split('.')[1] || '').length;
+        if (!isNaN(target)) el.textContent = formatCount(target, decimals) + suffix;
+      }
+    });
+  });
 
   /* ---------------------------------------------------------
      Card tilt (rAF throttled, fine pointers only)
