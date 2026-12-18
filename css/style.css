@@ -514,6 +514,42 @@ button:disabled,
   background: var(--ink);
 }
 
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-backdrop picture,
+.hero-backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero-backdrop img {
+  object-fit: cover;
+  object-position: 62% 40%;
+  opacity: 0.28;
+  transform: scale(1.03);
+}
+.hero-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 11, 13, 0.72) 0%, rgba(14, 11, 13, 0.18) 38%, rgba(14, 11, 13, 0.34) 72%, var(--ink) 100%),
+    linear-gradient(90deg, rgba(14, 11, 13, 0.90) 0%, rgba(14, 11, 13, 0.68) 44%, rgba(14, 11, 13, 0.26) 78%, rgba(14, 11, 13, 0.52) 100%);
+}
+:root[data-theme="light"] .hero-backdrop img {
+  opacity: 0.22;
+}
+:root[data-theme="light"] .hero-backdrop::after {
+  background:
+    linear-gradient(180deg, rgba(251, 248, 249, 0.76) 0%, rgba(251, 248, 249, 0.24) 38%, rgba(251, 248, 249, 0.42) 74%, var(--ink) 100%),
+    linear-gradient(90deg, rgba(251, 248, 249, 0.92) 0%, rgba(251, 248, 249, 0.72) 44%, rgba(251, 248, 249, 0.28) 78%, rgba(251, 248, 249, 0.56) 100%);
+}
+
 .hero-shell {
   position: relative;
   z-index: 2;
@@ -747,46 +783,6 @@ button:disabled,
   display: flex;
   justify-content: center;
   margin-top: 8px;
-}
-
-/* =========================================================
-   World strip
-   ========================================================= */
-
-.world-strip {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 var(--gutter) clamp(64px, 8vw, 110px);
-}
-.world-strip__figure {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-}
-.world-strip picture { display: block; overflow: hidden; }
-.world-strip img {
-  width: 100%;
-  height: clamp(220px, 30vw, 440px);
-  object-fit: cover;
-  object-position: center 42%;
-  transform: scale(1.01);
-}
-.world-strip__caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 18px;
-  padding: 18px 24px;
-}
-.world-strip__label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--accent);
-}
-.world-strip__caption p {
-  font-size: 14px;
-  color: var(--muted);
 }
 
 /* =========================================================
@@ -1704,10 +1700,8 @@ button:disabled,
   .hero__actions .lg-btn { flex: 0 0 auto; width: 100%; }
   .hero__facts { gap: 10px; }
   .hero__facts li { flex: 1 1 140px; }
-
-  .world-strip { padding-bottom: 48px; }
-  .world-strip img { height: 230px; }
-  .world-strip__caption { padding: 14px 18px; }
+  .hero-backdrop img { object-position: 50% 62%; opacity: 0.22; }
+  :root[data-theme="light"] .hero-backdrop img { opacity: 0.16; }
 
   .section { padding-top: 56px; padding-bottom: 64px; }
   .section-heading { margin-bottom: 28px; }
