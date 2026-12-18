@@ -1011,6 +1011,11 @@ button:disabled,
   color: var(--muted);
   font-size: 14.5px;
 }
+.projects-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
 .project-card {
   position: relative;
@@ -1079,10 +1084,28 @@ button:disabled,
   color: var(--bone);
 }
 .project-card__desc {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   color: var(--muted);
   font-size: 13.5px;
   line-height: 1.58;
+}
+.project-card__price {
+  align-self: flex-start;
+  margin-bottom: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bone);
+}
+.project-card__price.is-sale {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.project-card__price.is-sold {
+  background: var(--surface-2);
+  color: var(--muted);
 }
 .project-card__footer {
   display: flex;
@@ -1368,9 +1391,13 @@ button:disabled,
 }
 .project-modal__meta {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 10px;
   margin-bottom: 20px;
+}
+.meta-block[hidden] { display: none; }
+.meta-block--price .meta-block__value {
+  color: var(--accent);
 }
 .meta-block {
   display: flex;
