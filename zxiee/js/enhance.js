@@ -64,8 +64,8 @@
         mainImg.setAttribute('src', nextSrc);
       }
       if (nextAlt) mainImg.setAttribute('alt', nextAlt);
-      mainImg.setAttribute('width', isLight ? '682' : '960');
-      mainImg.setAttribute('height', isLight ? '1024' : '787');
+      mainImg.setAttribute('width', isLight ? '682' : '1228');
+      mainImg.setAttribute('height', isLight ? '1024' : '1007');
       if (shineEl) {
         var resolvedUrl = mainImg.currentSrc || mainImg.src;
         if (resolvedUrl) shineEl.style.setProperty('--img', 'url("' + resolvedUrl + '")');
@@ -77,15 +77,15 @@
       if (nextDepth && depthImg.getAttribute('src') !== nextDepth) {
         depthImg.setAttribute('src', nextDepth);
       }
-      depthImg.setAttribute('width', isLight ? '341' : '512');
-      depthImg.setAttribute('height', isLight ? '512' : '420');
+      depthImg.setAttribute('width', isLight ? '341' : '614');
+      depthImg.setAttribute('height', isLight ? '512' : '504');
     }
   }
 
   function applyTheme(theme, persist) {
     var next = theme === 'light' ? 'light' : 'dark';
     doc.documentElement.setAttribute('data-theme', next);
-    if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#FBF8F9' : '#0E0B0D');
+    if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#FBF8F9' : '#0C0A0B');
     if (themeToggle) {
       var isLight = next === 'light';
       themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
