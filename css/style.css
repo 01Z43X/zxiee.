@@ -76,7 +76,12 @@
   --avatar-shadow: drop-shadow(0 26px 40px rgba(89, 74, 81, 0.20));
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
 
 html {
   scroll-behavior: smooth;
@@ -111,15 +116,27 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 ul { list-style: none; }
 input, textarea { font: inherit; }
 
-/* Base pointer affordance layer (R-39) */
+/* Base pointer affordance layer (R-39) & zero blue tap flash on mobile */
 a[href],
 button:not(:disabled),
 summary,
 select,
 label[for],
 [role="button"]:not([aria-disabled="true"]),
-[role="option"] {
+[role="option"],
+.project-card,
+.lg-glass {
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+button svg,
+a svg,
+.lg-glass svg {
+  pointer-events: none;
+  user-select: none;
 }
 button:disabled,
 [aria-disabled="true"] {
@@ -137,6 +154,9 @@ button:disabled,
 }
 
 /* Keyboard-only focus ring; mouse/touch presses never light up */
+:focus:not(:focus-visible) {
+  outline: none;
+}
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -605,6 +625,13 @@ button:disabled,
   align-items: center;
   justify-content: center;
   perspective: 1200px;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+.avatar-3d.is-interacting {
+  cursor: grabbing;
 }
 
 .avatar-3d__aura {
@@ -614,8 +641,8 @@ button:disabled,
   background: radial-gradient(circle at 50% 45%, var(--avatar-aura) 0%, rgba(232, 166, 194, 0.08) 44%, transparent 72%);
   z-index: 0;
   pointer-events: none;
-  transform: translate3d(calc(var(--avatar-ry, 0) * -0.8px), calc(var(--avatar-rx, 0) * 0.8px), 0);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(calc(var(--avatar-tx, 0px) * 0.35 + var(--avatar-ry, 0) * -0.5px), calc(var(--avatar-rx, 0) * 0.5px), 0) scale(var(--avatar-zoom, 1));
+  transition: transform 0.55s cubic-bezier(0.22, 1.2, 0.36, 1);
 }
 
 .avatar-3d__rig {
@@ -623,8 +650,13 @@ button:disabled,
   z-index: 2;
   width: 100%;
   height: 100%;
-  transform: rotateX(var(--avatar-rx, 0deg)) rotateY(var(--avatar-ry, 0deg)) scale3d(var(--avatar-scale, 1), var(--avatar-scale, 1), 1);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center 52%;
+  transform: translate3d(var(--avatar-tx, 0px), var(--avatar-ty, 0px), 0) rotateX(var(--avatar-rx, 0deg)) rotateY(var(--avatar-ry, 0deg)) scale(var(--avatar-zoom, 1));
+  transition: transform 0.55s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+.avatar-3d.is-interacting .avatar-3d__rig,
+.avatar-3d.is-interacting .avatar-3d__aura {
+  transition: none;
 }
 
 .avatar-3d__rig picture {
@@ -637,7 +669,10 @@ button:disabled,
   width: 100%;
   height: 100%;
   object-fit: contain;
-  animation: avatar3DEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, avatar3DFloat 6.2s ease-in-out 0.9s infinite;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+  animation: avatar3DEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, avatar3DFloat 6.4s ease-in-out 0.9s infinite;
 }
 
 .avatar-3d__floor {
@@ -648,10 +683,14 @@ button:disabled,
   height: 28px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(14, 11, 13, 0.42), transparent 72%);
-  transform: translateX(-50%);
+  transform: translate3d(calc(-50% + var(--avatar-tx, 0px) * 0.65), 0, 0) scale(calc(0.92 + var(--avatar-zoom, 1) * 0.08));
   z-index: 1;
   pointer-events: none;
-  animation: floorShadowPulse 6.2s ease-in-out 0.9s infinite;
+  animation: floorShadowPulse 6.4s ease-in-out 0.9s infinite;
+  transition: transform 0.55s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+.avatar-3d.is-interacting .avatar-3d__floor {
+  transition: none;
 }
 :root[data-theme="light"] .avatar-3d__floor {
   background: radial-gradient(ellipse at center, rgba(89, 74, 81, 0.22), transparent 72%);
@@ -677,21 +716,28 @@ button:disabled,
 
 @keyframes avatar3DFloat {
   0%, 100% {
-    transform: translate3d(0, 0px, 0) rotateY(-3deg) rotateX(1deg);
+    transform: translate3d(-4px, 0px, 0) rotateY(-4.5deg) rotateX(1deg) rotateZ(-0.6deg);
+  }
+  25% {
+    transform: translate3d(0px, -10px, 12px) rotateY(0deg) rotateX(-1deg) rotateZ(0.3deg);
   }
   50% {
-    transform: translate3d(0, -12px, 16px) rotateY(3.5deg) rotateX(-1deg);
+    transform: translate3d(4px, -4px, 16px) rotateY(4.5deg) rotateX(0.8deg) rotateZ(0.6deg);
+  }
+  75% {
+    transform: translate3d(0px, -12px, 10px) rotateY(0deg) rotateX(-1.2deg) rotateZ(-0.3deg);
   }
 }
 
 @keyframes floorShadowPulse {
   0%, 100% {
-    transform: translateX(-50%) scale(1);
     opacity: 0.85;
   }
+  25%, 75% {
+    opacity: 0.58;
+  }
   50% {
-    transform: translateX(-50%) scale(0.86);
-    opacity: 0.55;
+    opacity: 0.78;
   }
 }
 

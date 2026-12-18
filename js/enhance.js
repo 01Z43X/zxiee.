@@ -77,19 +77,48 @@
   }
 
   /* ---------------------------------------------------------
-     3D Avatar Motion Pause Toggle + Interactive 3D Parallax (R-39)
+     3D Avatar Motion Toggle + Touch Pinch-Zoom & Drag/Swipe (R-39)
      --------------------------------------------------------- */
   var heroStage = $('#heroStage');
   var avatarShowcase = $('#avatarShowcase');
   var motionToggle = $('#motionToggle');
   var motionLabel = $('.stage-motion-toggle__label', motionToggle);
   var motionPaused = false;
+  var avatarZoom = 1;
+  var avatarTx = 0;
+  var avatarTy = 0;
+  var avatarRx = 0;
+  var avatarRy = 0;
+  var avatarFrame = 0;
 
-  function resetAvatarPose() {
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  }
+
+  function commitAvatarTransform() {
+    avatarFrame = 0;
     if (!avatarShowcase) return;
-    avatarShowcase.style.setProperty('--avatar-rx', '0deg');
-    avatarShowcase.style.setProperty('--avatar-ry', '0deg');
-    avatarShowcase.style.setProperty('--avatar-scale', '1');
+    avatarShowcase.style.setProperty('--avatar-tx', avatarTx.toFixed(1) + 'px');
+    avatarShowcase.style.setProperty('--avatar-ty', avatarTy.toFixed(1) + 'px');
+    avatarShowcase.style.setProperty('--avatar-rx', avatarRx.toFixed(2) + 'deg');
+    avatarShowcase.style.setProperty('--avatar-ry', avatarRy.toFixed(2) + 'deg');
+    avatarShowcase.style.setProperty('--avatar-zoom', avatarZoom.toFixed(3));
+  }
+
+  function scheduleAvatarTransform() {
+    if (avatarFrame) return;
+    avatarFrame = window.requestAnimationFrame(commitAvatarTransform);
+  }
+
+  function resetAvatarPose(resetZoom) {
+    if (!avatarShowcase) return;
+    avatarShowcase.classList.remove('is-interacting');
+    avatarTx = 0;
+    avatarTy = 0;
+    avatarRx = 0;
+    avatarRy = 0;
+    if (resetZoom) avatarZoom = 1;
+    commitAvatarTransform();
   }
 
   function setMotionPaused(paused) {
@@ -100,7 +129,7 @@
       motionToggle.setAttribute('aria-label', motionPaused ? 'Putar animasi avatar' : 'Jeda animasi avatar');
     }
     if (motionLabel) motionLabel.textContent = motionPaused ? 'Putar gerak' : 'Jeda gerak';
-    if (motionPaused) resetAvatarPose();
+    if (motionPaused) resetAvatarPose(true);
   }
 
   if (motionToggle) {
@@ -117,35 +146,170 @@
     }, { threshold: 0.02 }).observe(heroStage);
   }
 
-  if (heroStage && avatarShowcase && finePointer && !reduced.matches) {
-    var heroRaf = 0;
-    var heroEvent = null;
+  if (heroStage && avatarShowcase) {
+    var touchState = {
+      mode: '',
+      startX: 0,
+      startY: 0,
+      startDist: 0,
+      baseZoom: 1,
+      lastTapTime: 0
+    };
+    var mouseDragging = false;
+    var dragStartX = 0;
+    var dragStartY = 0;
 
-    heroStage.addEventListener('pointermove', function (event) {
-      if (motionPaused || reduced.matches) return;
-      heroEvent = event;
-      if (heroRaf) return;
-      heroRaf = window.requestAnimationFrame(function () {
-        heroRaf = 0;
-        if (!heroEvent || motionPaused) return;
-        var rect = avatarShowcase.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        var px = Math.max(-0.6, Math.min(1.6, (heroEvent.clientX - rect.left) / rect.width));
-        var py = Math.max(-0.6, Math.min(1.6, (heroEvent.clientY - rect.top) / rect.height));
-        avatarShowcase.style.setProperty('--avatar-rx', ((py - 0.5) * -10).toFixed(2) + 'deg');
-        avatarShowcase.style.setProperty('--avatar-ry', ((px - 0.5) * 14).toFixed(2) + 'deg');
-        avatarShowcase.style.setProperty('--avatar-scale', '1.03');
-      });
-    }, { passive: true });
+    function getTouchDistance(t1, t2) {
+      var dx = t2.clientX - t1.clientX;
+      var dy = t2.clientY - t1.clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
 
-    heroStage.addEventListener('pointerleave', function () {
-      if (heroRaf) {
-        window.cancelAnimationFrame(heroRaf);
-        heroRaf = 0;
+    avatarShowcase.addEventListener('touchstart', function (event) {
+      if (!event.touches || !event.touches.length) return;
+      if (event.touches.length === 2) {
+        event.preventDefault();
+        touchState.mode = 'pinch';
+        touchState.startDist = getTouchDistance(event.touches[0], event.touches[1]) || 1;
+        touchState.baseZoom = avatarZoom;
+        avatarShowcase.classList.add('is-interacting');
+        return;
       }
-      heroEvent = null;
-      resetAvatarPose();
-    });
+      if (event.touches.length === 1) {
+        var t = event.touches[0];
+        var now = Date.now();
+        if (now - touchState.lastTapTime < 280) {
+          touchState.lastTapTime = 0;
+          resetAvatarPose(true);
+          return;
+        }
+        touchState.lastTapTime = now;
+        touchState.mode = 'pending';
+        touchState.startX = t.clientX;
+        touchState.startY = t.clientY;
+      }
+    }, { passive: false });
+
+    avatarShowcase.addEventListener('touchmove', function (event) {
+      if (!event.touches || !event.touches.length) return;
+      if (event.touches.length === 2) {
+        event.preventDefault();
+        if (touchState.mode !== 'pinch') {
+          touchState.mode = 'pinch';
+          touchState.startDist = getTouchDistance(event.touches[0], event.touches[1]) || 1;
+          touchState.baseZoom = avatarZoom;
+        }
+        var dist = getTouchDistance(event.touches[0], event.touches[1]);
+        avatarZoom = clamp(touchState.baseZoom * (dist / touchState.startDist), 0.72, 2.25);
+        avatarShowcase.classList.add('is-interacting');
+        scheduleAvatarTransform();
+        return;
+      }
+      if (event.touches.length === 1 && (touchState.mode === 'pending' || touchState.mode === 'drag')) {
+        var t = event.touches[0];
+        var dx = t.clientX - touchState.startX;
+        var dy = t.clientY - touchState.startY;
+        if (touchState.mode === 'pending') {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          if (Math.abs(dy) > Math.abs(dx) * 1.25) {
+            touchState.mode = 'scroll';
+            return;
+          }
+          touchState.mode = 'drag';
+          avatarShowcase.classList.add('is-interacting');
+        }
+        if (touchState.mode === 'drag') {
+          event.preventDefault();
+          avatarTx = clamp(dx * 0.36, -54, 54);
+          avatarTy = clamp(dy * 0.14, -18, 18);
+          avatarRy = clamp(dx * 0.24, -34, 34);
+          avatarRx = clamp(-dy * 0.12, -16, 16);
+          scheduleAvatarTransform();
+        }
+      }
+    }, { passive: false });
+
+    function finishTouch(event) {
+      if (event.touches && event.touches.length === 1 && touchState.mode === 'pinch') {
+        touchState.mode = 'pending';
+        touchState.startX = event.touches[0].clientX;
+        touchState.startY = event.touches[0].clientY;
+        return;
+      }
+      if (!event.touches || event.touches.length === 0) {
+        touchState.mode = '';
+        avatarZoom = clamp(avatarZoom, 0.8, 2.15);
+        resetAvatarPose(false);
+      }
+    }
+
+    avatarShowcase.addEventListener('touchend', finishTouch, { passive: true });
+    avatarShowcase.addEventListener('touchcancel', finishTouch, { passive: true });
+
+    if (finePointer) {
+      avatarShowcase.addEventListener('pointerdown', function (event) {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        mouseDragging = true;
+        dragStartX = event.clientX;
+        dragStartY = event.clientY;
+        avatarShowcase.classList.add('is-interacting');
+        if (avatarShowcase.setPointerCapture) {
+          try { avatarShowcase.setPointerCapture(event.pointerId); } catch (err) { /* ignore */ }
+        }
+      });
+
+      avatarShowcase.addEventListener('pointermove', function (event) {
+        if (!mouseDragging) return;
+        var dx = event.clientX - dragStartX;
+        var dy = event.clientY - dragStartY;
+        avatarTx = clamp(dx * 0.36, -54, 54);
+        avatarTy = clamp(dy * 0.14, -18, 18);
+        avatarRy = clamp(dx * 0.24, -34, 34);
+        avatarRx = clamp(-dy * 0.12, -16, 16);
+        scheduleAvatarTransform();
+      });
+
+      function endMouseDrag(event) {
+        if (!mouseDragging) return;
+        mouseDragging = false;
+        if (avatarShowcase.releasePointerCapture && event && event.pointerId !== undefined) {
+          try { avatarShowcase.releasePointerCapture(event.pointerId); } catch (err) { /* ignore */ }
+        }
+        resetAvatarPose(false);
+      }
+
+      avatarShowcase.addEventListener('pointerup', endMouseDrag);
+      avatarShowcase.addEventListener('pointercancel', endMouseDrag);
+
+      avatarShowcase.addEventListener('dblclick', function () {
+        resetAvatarPose(true);
+      });
+
+      avatarShowcase.addEventListener('wheel', function (event) {
+        if (!event.ctrlKey) return;
+        event.preventDefault();
+        avatarZoom = clamp(avatarZoom - event.deltaY * 0.004, 0.78, 2.15);
+        scheduleAvatarTransform();
+      }, { passive: false });
+
+      if (!reduced.matches) {
+        heroStage.addEventListener('pointermove', function (event) {
+          if (motionPaused || mouseDragging || reduced.matches) return;
+          if (event.pointerType && event.pointerType !== 'mouse') return;
+          var rect = avatarShowcase.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var px = clamp((event.clientX - rect.left) / rect.width, -0.6, 1.6);
+          var py = clamp((event.clientY - rect.top) / rect.height, -0.6, 1.6);
+          avatarRx = (py - 0.5) * -10;
+          avatarRy = (px - 0.5) * 14;
+          scheduleAvatarTransform();
+        }, { passive: true });
+
+        heroStage.addEventListener('pointerleave', function () {
+          if (!mouseDragging) resetAvatarPose(false);
+        });
+      }
+    }
   }
 
   /* ---------------------------------------------------------
