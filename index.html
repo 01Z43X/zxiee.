@@ -12,9 +12,10 @@
 
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/avatar.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="css/fonts.css">
 
-  <script src="js/protection.js"></script>
+  <script src="js/protection.js" defer></script>
   <link rel="stylesheet" href="css/style.css">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -109,16 +110,19 @@
           <div class="avatar-3d" id="avatarShowcase">
             <div class="avatar-3d__aura" aria-hidden="true"></div>
             <div class="avatar-3d__rig">
-              <img
-                id="heroAvatar"
-                class="avatar-3d__img"
-                src="images/avatar.png"
-                alt="Avatar Roblox Zxiee dengan tanduk bunga sakura, pita merah muda, dan gaun kotak-kotak hijau mint"
-                width="682"
-                height="1024"
-                fetchpriority="high"
-                decoding="async"
-              >
+              <picture>
+                <source srcset="images/avatar.webp" type="image/webp">
+                <img
+                  id="heroAvatar"
+                  class="avatar-3d__img"
+                  src="images/avatar.png"
+                  alt="Avatar Roblox Zxiee dengan tanduk bunga sakura, pita merah muda, dan gaun kotak-kotak hijau mint"
+                  width="682"
+                  height="1024"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </picture>
             </div>
             <div class="avatar-3d__floor" aria-hidden="true"></div>
           </div>
@@ -355,11 +359,11 @@
               <span class="contact-link__label">Email</span>
               <span class="contact-link__value">ozkae004@gmail.com</span>
             </a>
-            <a href="https://discord.gg/k5sW2RhJUQ" target="_blank" rel="noopener" class="contact-link">
+            <a href="https://discord.gg/k5sW2RhJUQ" target="_blank" rel="noopener noreferrer" class="contact-link">
               <span class="contact-link__label">Discord</span>
               <span class="contact-link__value">StudioFantasy</span>
             </a>
-            <a href="https://www.roblox.com/id/users/2249908330/profile" target="_blank" rel="noopener" class="contact-link">
+            <a href="https://www.roblox.com/id/users/2249908330/profile" target="_blank" rel="noopener noreferrer" class="contact-link">
               <span class="contact-link__label">Roblox</span>
               <span class="contact-link__value">@Radyah244</span>
             </a>
@@ -395,9 +399,9 @@
       <div class="footer__inner">
         <span class="footer__copy">© <span id="year"></span> zxiee. Dibangun dengan HTML, CSS, dan JavaScript.</span>
         <nav class="footer__links" aria-label="Tautan lainnya">
-          <a href="https://github.com/01Z43X" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://discord.gg/k5sW2RhJUQ" target="_blank" rel="noopener">Discord</a>
-          <a href="https://www.roblox.com/id/users/2249908330/profile" target="_blank" rel="noopener">Roblox</a>
+          <a href="https://github.com/01Z43X" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://discord.gg/k5sW2RhJUQ" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://www.roblox.com/id/users/2249908330/profile" target="_blank" rel="noopener noreferrer">Roblox</a>
           <a href="mailto:ozkae004@gmail.com">Email</a>
         </nav>
       </div>
@@ -442,7 +446,7 @@
         </div>
         <ul class="project-modal__highlights" id="modalHighlights"></ul>
         <div class="project-modal__actions">
-          <a href="#" id="modalLink" target="_blank" rel="noopener" class="lg-glass lg-btn lg-btn--primary">
+          <a href="#" id="modalLink" target="_blank" rel="noopener noreferrer" class="lg-glass lg-btn lg-btn--primary">
             <span>Mainkan di Roblox</span>
           </a>
           <div class="project-modal__nav">
@@ -485,9 +489,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/vendor/lucide.min.js"></script>
-  <script src="js/projects-data.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/projects-data.js" defer></script>
+  <script src="js/main.js" defer></script>
   <script src="js/enhance.js" defer></script>
 </body>
 </html>
