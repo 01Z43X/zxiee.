@@ -1,4 +1,4 @@
-/* zxiee. — clean portfolio controller synced with Pages CMS JSON files */
+/* zxiee. portfolio controller synced with Pages CMS JSON files */
 (function () {
   'use strict';
 
@@ -7,20 +7,21 @@
   function $$(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
 
   var FALLBACK_ABOUT = {
-    completedProjects: '12+',
-    yearsExperience: '2',
+    completedProjects: '50',
+    yearsExperience: '3',
     totalVisits: '15.4K+'
   };
 
   var FALLBACK_PROJECTS = [
     {
       title: 'Relapse Danau Fantasy',
-      status: 'Rilis',
+      status: 'Terjual',
+      price: '',
       category: 'Map Rilis',
       image: 'images/projects/project-1.jpg',
-      shortDesc: 'Relapse Danau Fantasy adalah map hangout bertema fantasy.',
-      desc: 'Relapse Danau Fantasy adalah proyek map hangout dengan tema danau fantasy yang sedang dalam tahap BETA. Fokus utama saya adalah menciptakan atmosfer magis lewat desain lingkungan, lighting dinamis, dan interaksi sederhana seperti day-night cycle.',
-      role: 'MAP',
+      shortDesc: 'Map hangout bernuansa danau fantasy dengan pencahayaan malam.',
+      desc: 'Map hangout bertema danau fantasy (tahap BETA) dengan penataan area danau, pegunungan, pencahayaan dinamis, serta siklus siang dan malam.',
+      role: 'Map Builder',
       genre: 'Sosial, Fantasy, Hangout',
       year: '2026',
       stack: ['Sosial', 'Fantasy'],
@@ -28,104 +29,128 @@
         'Mancing interaktif dengan animasi kail & ikan',
         'Mulung sampah di sekitar danau untuk hadiah kecil',
         'Nambang batu di area pegunungan',
-        'Suasana romantis dan santai dengan musik ambient dan lighting dinamis'
+        'Musik ambient dan pencahayaan malam di tepi danau'
       ],
       link: 'https://www.roblox.com/id/games/99238671961622/Relapse-Danau-Fantasy'
     },
     {
       title: 'Ngaji Santri',
       status: 'Rilis',
+      price: '',
       category: 'Map Rilis',
       image: 'images/projects/project-2.jpg',
-      shortDesc: 'Map ngaji adalah map dakwah.',
-      desc: 'Map Ngaji Santri adalah map dakwah yang berfokus pada pengalaman bermain dalam konteks pendidikan dan spiritual.',
-      role: 'MAP Dakwah',
-      genre: 'dakwah, pendidikan, spiritual',
+      shortDesc: 'Map dakwah dan edukasi bernuansa masjid tradisional.',
+      desc: 'Map dakwah bertema masjid dan pesantren yang dibuat untuk aktivitas belajar bersama maupun mendengarkan kajian di dalam game.',
+      role: 'Map Builder',
+      genre: 'Dakwah, Pendidikan, Spiritual',
       year: '2025',
-      stack: ['dakwah', 'pendidikan'],
+      stack: ['Dakwah', 'Pendidikan'],
       highlights: [
         'Area belajar interaktif dengan papan tulis dan buku digital',
-        'player bisa duduk di karpet dan mendengarkan ceramah singkat',
-        'Tersedia quiz singkat untuk menguji pengetahuan setelah ceramah',
-        'Desain lingkungan yang menenangkan dengan elemen alam dan arsitektur tradisional'
+        'Pemain bisa duduk di karpet untuk mendengarkan kajian singkat',
+        'Quiz singkat untuk latihan setelah materi selesai',
+        'Lingkungan alam dan bangunan masjid bergaya tradisional'
       ],
       link: 'https://www.roblox.com/id/games/108492504425083/NGAJI-SANTRI'
     },
     {
       title: 'Kampung passobis',
-      status: 'Rilis',
+      status: 'Terjual',
+      price: '',
       category: 'Map Rilis',
       image: 'images/projects/project-3.jpg',
-      shortDesc: 'Kampung Passobis adalah map hangout nuansa kampung indonesia',
-      desc: 'Kampung passobis adalah map hangout dengan tema kampung indonesia yang memiliki fitur cocok untuk bersosialisasi dan bermain santai. Saya bertanggung jawab untuk merancang dan membangun lingkungan kampung yang kaya akan detail, termasuk rumah tradisional, jalan setapak, dan area interaktif seperti warung kopi dan lapangan bermain.',
-      role: 'MAP DIJUAL',
+      shortDesc: 'Map hangout bernuansa kampung Indonesia lengkap dengan warung dan sawah.',
+      desc: 'Map hangout bertema kampung Indonesia dengan rumah tradisional, jalan setapak, warung kopi, area bermain, dan aktivitas santai untuk komunitas.',
+      role: 'Map Builder',
       genre: 'Sosial, Hangout',
       year: '2026',
       stack: ['Sosial', 'Hangout'],
       highlights: [
-        'Sistem Sawah| Tanam, rawat, dan panen hasil pertanian',
-        'Sistem Mancing|  Tangkap berbagai jenis ikan di kolam & sungai',
-        'Sistem Mulung|  Cari barang bekas untuk dijual & menghasilkan uang',
-        'Sistem Rongsok / Rayap'
+        'Sistem sawah: tanam, rawat, dan panen hasil pertanian',
+        'Sistem mancing di area kolam dan sungai',
+        'Sistem mulung barang bekas untuk dijual dalam game',
+        'Sistem rongsok / rayap'
       ],
       link: 'https://www.roblox.com/id/games/83463748383799/KAMPUNG-PASOBIS'
     },
     {
       title: 'Building Forum kajian',
       status: 'Joki',
+      price: '',
       category: 'Building',
       image: 'images/projects/project-4.jpg',
-      shortDesc: 'Jasa joki building untuk klien: bagunan forum kajian.',
-      desc: 'Jasa joki building untuk klien: bagunan forum kajian.',
+      shortDesc: 'Jasa joki building bangunan forum kajian sesuai permintaan klien.',
+      desc: 'Pesanan joki building berupa gedung forum kajian lengkap dengan penataan interior dan eksterior sesuai kebutuhan acara klien.',
       role: 'Building (Joki)',
-      genre: 'joki, building, Roblox Studio',
+      genre: 'Joki, Building, Roblox Studio',
       year: '2024',
-      stack: ['joki', 'building'],
+      stack: ['Joki', 'Building'],
       highlights: [
-        'Bangunan forum kajian dengan desain interior dan eksterior yang sesuai permintaan klien',
-        'Menggunakan modular building untuk efisiensi pembangunan',
-        'Detail interior seperti kursi, podium, dan dekorasi sesuai tema',
-        'Optimasi bangunan agar ringan dan lancar di Roblox Studio'
+        'Desain interior dan eksterior gedung forum sesuai request klien',
+        'Susunan part modular agar pengerjaan rapi dan mudah diedit ulang',
+        'Detail kursi, podium, dan dekorasi ruang kajian',
+        'Optimasi jumlah part supaya tetap ringan di Roblox Studio'
       ],
       link: ''
     },
     {
       title: 'TANAH HITAM',
-      status: 'Rilis',
-      category: 'Map Rilis',
+      status: 'Terjual',
+      price: '',
+      category: 'Jasa Joki',
       image: 'images/projects/project-5.jpg',
-      shortDesc: 'Tanah Hitam adalah map dugem dengan outdoor club, bar.',
-      desc: 'Tanah Hitam adalah map dugem dengan outdoor club, bar, dan area lounge. Saya bertanggung jawab untuk membangun lingkungan yang realistis dan menarik, termasuk pencahayaan dinamis, tekstur PBR, dan detail interior yang mendukung suasana malam hari.',
-      role: 'World Builder',
+      shortDesc: 'Map outdoor club dengan area bar, lounge, dan panggung DJ.',
+      desc: 'Map hangout malam dengan konsep outdoor club, bar, dan area lounge yang menonjolkan pencahayaan panggung serta tekstur PBR.',
+      role: 'Map Builder',
       genre: 'Sosial, Dugem',
       year: '2026',
       stack: ['Sosial', 'Dugem'],
       highlights: [
-        'Outdoor club dengan panggung DJ dan area dansa',
-        'Bar dengan berbagai minuman dan interaksi sederhana',
-        'Area lounge dengan sofa dan pencahayaan ambient',
-        'Efek pencahayaan dinamis untuk menciptakan suasana malam yang hidup'
+        'Outdoor club dengan panggung DJ dan lantai dansa',
+        'Area bar dengan beragam minuman dan interaksi ringan',
+        'Ruang lounge dengan sofa dan lampu ambient malam',
+        'Tata cahaya dinamis di seluruh area panggung'
       ],
       link: 'https://www.roblox.com/id/games/119268125428995/TANAH-HITAM'
     },
     {
       title: 'Bukit HTS',
       status: 'Rilis',
+      price: '',
       category: 'Map Rilis',
       image: 'images/projects/project-6.jpg',
-      shortDesc: 'Bukit HTS adalah map gunung dengan pemandangan indah.',
-      desc: 'Bukit HTS adalah map gunung yang menawarkan pemandangan indah dan area hiking yang menarik. Saya bertanggung jawab untuk merancang lingkungan yang realistis dan menarik, termasuk detail topografi, vegetasi, dan pencahayaan yang mendukung suasana alami.',
-      role: 'World Builder',
-      genre: 'Adventure, Nature, Exploration',
+      shortDesc: 'Map gunung dengan jalur mendaki dan area perkemahan.',
+      desc: 'Map petualangan gunung yang berisi jalur hiking, area perkemahan, pepohonan, serta variasi cuaca untuk aktivitas santai bersama teman.',
+      role: 'Map Builder',
+      genre: 'Adventure, Nature',
       year: '2025',
       stack: ['Adventure', 'Nature'],
       highlights: [
-        'Jalur hiking dengan pemandangan alam yang menakjubkan',
-        'Area perkemahan dengan tenda dan api unggun',
-        'Vegetasi yang beragam dan realistis',
-        'Efek cuaca dinamis untuk pengalaman yang lebih imersif'
+        'Jalur pendakian dengan titik pandang ke area lembah',
+        'Area kemah dengan tenda dan api unggun',
+        'Penataan vegetasi gunung dan topografi bertingkat',
+        'Variasi cuaca siang, senja, dan malam'
       ],
       link: 'https://www.roblox.com/id/games/6152705342/Bukit-HTS'
+    },
+    {
+      title: 'SISI LAIN',
+      status: 'Terjual',
+      price: '',
+      category: 'Map Rilis',
+      image: 'images/projects/RobloxScreenShot20261210_001555176.png',
+      shortDesc: 'Map club modern dengan banyak spot foto dan 500 playlist lagu.',
+      desc: 'Map club bertema modern dengan penataan interior, pencahayaan panggung, spot foto khusus, serta pilihan playlist lagu yang lengkap.',
+      role: 'Map Builder',
+      genre: 'Sosial, Club, Hiburan',
+      year: '2026',
+      stack: ['Sosial', 'Club', 'Hiburan'],
+      highlights: [
+        'Interior club modern dengan tata lampu rapi',
+        'Spot foto khusus untuk pemain dan komunitas',
+        'Tersedia 500 playlist lagu di dalam map'
+      ],
+      link: 'https://www.roblox.com/share?code=ecfac90cf47d03438517586a5119602c&type=ExperienceDetails&stamp=1797568639578'
     }
   ];
 
@@ -189,7 +214,7 @@
   }
 
   /* ---------------------------------------------------------
-     Projects grid, filter, and modal (from data/projects.json)
+     Projects grid, filter, price/sold metadata, and modal
      --------------------------------------------------------- */
   var projectsGrid = $('#projectsGrid');
   var filterButtons = $$('#filterBar .filter-chip');
@@ -204,6 +229,9 @@
   var modalRole = $('#modalRole');
   var modalGenre = $('#modalgenre');
   var modalYear = $('#modalYear');
+  var modalPriceWrap = $('#modalPriceWrap');
+  var modalPriceLabel = $('#modalPriceLabel');
+  var modalPrice = $('#modalPrice');
   var modalHighlights = $('#modalHighlights');
   var modalLink = $('#modalLink');
   var modalPrev = $('#modalPrev');
@@ -223,11 +251,56 @@
     return clean.replace(/^\/+/, '');
   }
 
+  function getPriceMeta(project) {
+    var rawPrice = String(project.soldPrice || project.price || '').trim();
+    var status = String(project.status || '').trim();
+    var role = String(project.role || '').trim();
+    var cat = String(project.category || '').trim();
+    var isSold = /terjual|sold/i.test(status) || /^sold$/i.test(role);
+    var isForSale = !isSold && (/dijual|jual/i.test(status) || /jual\s*map/i.test(cat));
+
+    if (isSold) {
+      return {
+        kind: 'sold',
+        label: 'Harga terjual',
+        value: rawPrice || 'Terjual (harga privat)',
+        hasNumericPrice: Boolean(rawPrice),
+        cardText: rawPrice ? 'Terjual · ' + rawPrice : ''
+      };
+    }
+    if (isForSale) {
+      return {
+        kind: 'sale',
+        label: 'Harga map',
+        value: rawPrice || 'Tanya harga via kontak',
+        hasNumericPrice: Boolean(rawPrice),
+        cardText: rawPrice ? 'Harga · ' + rawPrice : 'Siap dibeli'
+      };
+    }
+    if (rawPrice) {
+      return {
+        kind: 'price',
+        label: 'Harga',
+        value: rawPrice,
+        hasNumericPrice: true,
+        cardText: 'Harga · ' + rawPrice
+      };
+    }
+    return null;
+  }
+
   function matchesFilter(project, filter) {
     if (!filter || filter === 'all') return true;
     var f = filter.toLowerCase();
     var cat = String(project.category || '').toLowerCase();
     var status = String(project.status || '').toLowerCase();
+    var role = String(project.role || '').toLowerCase();
+    var isSold = /terjual|sold/.test(status) || role === 'sold';
+
+    if (f === 'jual') {
+      return !isSold && (/dijual|jual/.test(status) || /jual\s*map/.test(cat));
+    }
+    if (f === 'terjual') return isSold;
     if (f === 'rilis') return cat.indexOf('rilis') !== -1 || status.indexOf('rilis') !== -1;
     if (f === 'joki') return cat.indexOf('joki') !== -1 || status.indexOf('joki') !== -1;
     if (f === 'ui') return /\bui\b/i.test(cat) || cat.indexOf('ui/ux') !== -1;
@@ -249,30 +322,42 @@
 
     visibleProjects.forEach(function (project, idx) {
       var id = String(project._id || idx + 1);
+      var priceMeta = getPriceMeta(project);
       var card = createEl('article', 'project-card reveal');
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
       card.dataset.id = id;
       card.dataset.category = String(project.category || '').toLowerCase();
+      card.dataset.status = String(project.status || '').toLowerCase();
 
       var media = createEl('div', 'project-card__media');
       var img = doc.createElement('img');
       img.src = normalizeImagePath(project.image);
-      img.alt = 'Thumbnail proyek ' + (project.title || 'Karya');
+      img.alt = 'Thumbnail map ' + (project.title || 'Zxiee');
       img.loading = 'lazy';
       img.decoding = 'async';
       media.appendChild(img);
 
       if (project.status) {
-        media.appendChild(createEl('span', 'project-card__status', project.status));
+        var statusChip = createEl('span', 'project-card__status', project.status);
+        if (priceMeta && priceMeta.kind === 'sold') statusChip.classList.add('is-sold');
+        else if (priceMeta && priceMeta.kind === 'sale') statusChip.classList.add('is-sale');
+        media.appendChild(statusChip);
       }
       if (project.category) {
         media.appendChild(createEl('span', 'project-card__tag', project.category));
       }
 
       var body = createEl('div', 'project-card__body');
-      body.appendChild(createEl('h3', 'project-card__title', project.title || 'Proyek tanpa judul'));
+      body.appendChild(createEl('h3', 'project-card__title', project.title || 'Map tanpa judul'));
       body.appendChild(createEl('p', 'project-card__desc', project.shortDesc || project.desc || ''));
+
+      if (priceMeta && priceMeta.cardText) {
+        var priceEl = createEl('div', 'project-card__price', priceMeta.cardText);
+        if (priceMeta.kind === 'sold') priceEl.classList.add('is-sold');
+        else if (priceMeta.kind === 'sale') priceEl.classList.add('is-sale');
+        body.appendChild(priceEl);
+      }
 
       var footer = createEl('div', 'project-card__footer');
       var stackWrap = createEl('div', 'project-card__stack');
@@ -311,16 +396,17 @@
     var project = visibleProjects[activeModalIdx];
     var total = visibleProjects.length;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var priceMeta = getPriceMeta(project);
 
     if (modalImage) {
       modalImage.src = normalizeImagePath(project.image);
-      modalImage.alt = 'Preview ' + (project.title || 'proyek');
+      modalImage.alt = 'Preview ' + (project.title || 'map');
     }
     if (modalCategory) {
       var parts = [project.status, project.category].filter(Boolean).map(function (s) {
         return String(s).toUpperCase();
       });
-      modalCategory.textContent = parts.join(' · ') || 'PROYEK';
+      modalCategory.textContent = parts.join(' · ') || 'MAP';
     }
     if (modalIndex) modalIndex.textContent = pad(activeModalIdx + 1) + ' / ' + pad(total);
     if (modalTitle) modalTitle.textContent = project.title || '';
@@ -328,6 +414,16 @@
     if (modalRole) modalRole.textContent = project.role || '-';
     if (modalGenre) modalGenre.textContent = project.genre || '-';
     if (modalYear) modalYear.textContent = project.year || '-';
+
+    if (modalPriceWrap && modalPriceLabel && modalPrice) {
+      if (priceMeta) {
+        modalPriceLabel.textContent = priceMeta.label;
+        modalPrice.textContent = priceMeta.value;
+        modalPriceWrap.hidden = false;
+      } else {
+        modalPriceWrap.hidden = true;
+      }
+    }
 
     if (modalHighlights) {
       modalHighlights.innerHTML = '';
@@ -395,7 +491,7 @@
   if (contactForm && formNote) {
     contactForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      formNote.textContent = 'Pesan terkirim! Saya akan balas secepatnya. (Demo, belum terhubung ke server)';
+      formNote.textContent = 'Pesan terkirim di form contoh ini. Untuk balas cepat, lanjut chat ke Discord StudioFantasy atau email ozkae004@gmail.com.';
       formNote.classList.remove('is-error');
       formNote.classList.add('is-success');
       contactForm.reset();

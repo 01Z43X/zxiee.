@@ -1,4 +1,4 @@
-/* zxiee. — page enhancements
+/* zxiee. page enhancements
    Theme toggle, 3D avatar parallax & motion control, skill ring progress,
    navigation state, scroll progress, reveals, counters, card tilt,
    command palette, copy-to-clipboard, back to top. */
@@ -451,11 +451,13 @@
       var title = $('.project-card__title', card);
       var tag = $('.project-card__tag', card);
       var status = $('.project-card__status', card);
+      var price = $('.project-card__price', card);
       return {
         id: card.dataset.id,
         title: title ? title.textContent.trim() : '',
         tag: tag ? tag.textContent.trim() : '',
         status: status ? status.textContent.trim() : '',
+        price: price ? price.textContent.trim() : '',
         category: card.dataset.category || ''
       };
     }).filter(function (p) { return p.title; });
@@ -487,12 +489,34 @@
       if (existing) existing.remove();
       return;
     }
-    if (existing) return;
+
+    var activeChip = $('#filterBar .filter-chip.active');
+    var activeFilter = activeChip ? (activeChip.dataset.filter || 'all') : 'all';
+    if (existing && existing.dataset.filter === activeFilter) return;
+    if (existing) existing.remove();
 
     var box = doc.createElement('div');
     box.className = 'projects-empty';
+    box.dataset.filter = activeFilter;
     var msg = doc.createElement('span');
-    msg.textContent = 'Belum ada proyek pada kategori ini.';
+    var actionWrap = doc.createElement('div');
+    actionWrap.className = 'projects-empty__actions';
+
+    if (activeFilter === 'jual') {
+      msg.textContent = 'Belum ada map siap jual yang sedang dibuka saat ini. Lihat tab Terjual untuk map yang sudah laku.';
+      var soldBtn = doc.createElement('button');
+      soldBtn.type = 'button';
+      soldBtn.className = 'lg-glass lg-btn lg-btn--primary lg-btn--compact';
+      soldBtn.textContent = 'Lihat map terjual';
+      soldBtn.addEventListener('click', function () {
+        var soldTab = $('#filterBar [data-filter="terjual"]');
+        if (soldTab) soldTab.click();
+      });
+      actionWrap.appendChild(soldBtn);
+    } else {
+      msg.textContent = 'Belum ada daftar map pada kategori ini.';
+    }
+
     var resetBtn = doc.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'lg-glass lg-btn lg-btn--compact';
@@ -501,8 +525,10 @@
       var allBtn = $('#filterBar [data-filter="all"]');
       if (allBtn) allBtn.click();
     });
+    actionWrap.appendChild(resetBtn);
+
     box.appendChild(msg);
-    box.appendChild(resetBtn);
+    box.appendChild(actionWrap);
     gridEl.appendChild(box);
   }
 
@@ -523,19 +549,17 @@
 
   var projectsGrid = $('#projectsGrid');
   if (projectsGrid && window.MutationObserver) {
-    var gridSyncing = false;
-    new MutationObserver(function () {
-      if (gridSyncing) return;
-      gridSyncing = true;
+    var gridObserver = new MutationObserver(function () {
       try {
         observeReveals(projectsGrid);
         upgradeProjectCards(projectsGrid);
         snapshotProjectsCatalog(projectsGrid);
         syncProjectsEmptyState(projectsGrid);
       } finally {
-        gridSyncing = false;
+        gridObserver.takeRecords();
       }
-    }).observe(projectsGrid, { childList: true, subtree: true });
+    });
+    gridObserver.observe(projectsGrid, { childList: true, subtree: true });
   }
 
   /* ---------------------------------------------------------
@@ -799,10 +823,11 @@
 
     sourceList.forEach(function (proj) {
       if (!proj.title) return;
+      var hintParts = [proj.status, proj.tag].filter(Boolean);
       items.push({
         label: proj.title,
-        hint: 'Proyek' + (proj.tag ? ' · ' + proj.tag : ''),
-        keywords: [proj.tag, proj.status, proj.category].join(' '),
+        hint: hintParts.length ? hintParts.join(' · ') : 'Map',
+        keywords: [proj.tag, proj.status, proj.price, proj.category].join(' '),
         run: function () {
           var fresh = proj.id ? doc.querySelector('.project-card[data-id="' + proj.id + '"]') : null;
           if (!fresh) {

@@ -10,11 +10,11 @@ content:
     format: json
     fields:
       - name: completedProjects
-        label: Proyek selesai (contoh 12+)
+        label: Proyek selesai (contoh 50)
         type: string
         required: true
       - name: yearsExperience
-        label: Tahun pengalaman (contoh 2)
+        label: Tahun pengalaman (contoh 3)
         type: string
         required: true
       - name: totalVisits
@@ -37,35 +37,38 @@ content:
             summary: "{fields.title} ({fields.status})"
         fields:
           - name: title
-            label: Nama Proyek
+            label: Nama Map / Proyek
             type: string
             required: true
           - name: status
-            label: Status Proyek
+            label: Status
             type: select
             required: true
-            default: Rilis
+            default: Dijual
             options:
               creatable: true
               values:
+                - Dijual
+                - Terjual
                 - Rilis
                 - Joki
                 - Proses
                 - Selesai
-                - Arsip
+          - name: price
+            label: Harga atau Harga Terjual (contoh Rp 350.000, kosongkan jika privat)
+            type: string
           - name: category
-            label: Kategori Filter
+            label: Kategori Tab
             type: select
             required: true
-            default: Map Rilis
+            default: Jual Map
             options:
               creatable: true
               values:
+                - Jual Map
                 - Map Rilis
                 - Jasa Joki
-                - Scripting
                 - Building
-                - UI/UX
           - name: image
             label: Thumbnail Proyek
             type: image
@@ -79,7 +82,7 @@ content:
           - name: role
             label: Peran
             type: string
-            default: World Builder
+            default: Map Builder
           - name: genre
             label: Genre
             type: string
@@ -93,7 +96,7 @@ content:
             type: string
             list: true
           - name: highlights
-            label: Poin Highlight Fitur
+            label: Poin Fitur / Isi Map
             type: string
             list: true
           - name: link
