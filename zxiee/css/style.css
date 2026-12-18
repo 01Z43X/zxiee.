@@ -93,9 +93,8 @@ body {
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3, h4 {
@@ -187,13 +186,25 @@ button:disabled,
 .lg-glass {
   position: relative;
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
   box-shadow: var(--glass-rim);
   color: var(--bone);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.22s ease, filter 0.15s ease;
+}
+
+/* Real backdrop-filter only on floating elements over variable backgrounds */
+.navbar.is-scrolled .lg-glass,
+.to-top.is-visible {
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+.lg-btn--disabled,
+.lg-btn[aria-disabled="true"] {
+  opacity: 0.56;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .lg-glass:hover {
@@ -301,8 +312,8 @@ button:disabled,
 }
 .navbar.is-scrolled {
   background: var(--nav-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
 }
 
 .navbar__inner {
@@ -598,10 +609,9 @@ button:disabled,
 
 .avatar-3d__aura {
   position: absolute;
-  inset: 14% 8% 10%;
+  inset: 4% -4% 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, var(--avatar-aura), transparent 72%);
-  filter: blur(36px);
+  background: radial-gradient(circle at 50% 45%, var(--avatar-aura) 0%, rgba(232, 166, 194, 0.08) 44%, transparent 72%);
   z-index: 0;
   pointer-events: none;
   transform: translate3d(calc(var(--avatar-ry, 0) * -0.8px), calc(var(--avatar-rx, 0) * 0.8px), 0);
@@ -613,19 +623,21 @@ button:disabled,
   z-index: 2;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
   transform: rotateX(var(--avatar-rx, 0deg)) rotateY(var(--avatar-ry, 0deg)) scale3d(var(--avatar-scale, 1), var(--avatar-scale, 1), 1);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+}
+
+.avatar-3d__rig picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .avatar-3d__img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: var(--avatar-shadow);
   animation: avatar3DEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, avatar3DFloat 6.2s ease-in-out 0.9s infinite;
-  will-change: transform;
 }
 
 .avatar-3d__floor {
@@ -646,7 +658,9 @@ button:disabled,
 }
 
 .hero__stage.is-motion-paused .avatar-3d__img,
-.hero__stage.is-motion-paused .avatar-3d__floor {
+.hero__stage.is-motion-paused .avatar-3d__floor,
+.hero__stage.is-offscreen .avatar-3d__img,
+.hero__stage.is-offscreen .avatar-3d__floor {
   animation-play-state: paused;
 }
 
@@ -1003,7 +1017,12 @@ button:disabled,
 
 .projects-empty {
   grid-column: 1 / -1;
-  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px 26px;
   border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--muted);
@@ -1020,7 +1039,6 @@ button:disabled,
   border-radius: var(--radius-lg);
   box-shadow: var(--card-shadow);
   cursor: pointer;
-  transform-style: preserve-3d;
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
@@ -1044,12 +1062,10 @@ button:disabled,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.95) contrast(1.02);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .project-card:hover .project-card__media img {
   transform: scale(1.04);
-  filter: saturate(1.02) contrast(1.03);
 }
 
 .project-card__status {
@@ -1060,8 +1076,8 @@ button:disabled,
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--overlay-scrim);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   font-size: 11.5px;
   font-weight: 500;
   color: var(--bone);
@@ -1119,8 +1135,6 @@ button:disabled,
   padding: 6px 13px;
   border-radius: 999px;
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
   box-shadow: var(--glass-rim);
   font-size: 12px;
   font-weight: 600;
@@ -1290,6 +1304,8 @@ button:disabled,
   position: absolute;
   inset: 0;
   background: var(--backdrop);
+}
+.project-modal.is-open .project-modal__backdrop {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -1451,6 +1467,8 @@ button:disabled,
   position: absolute;
   inset: 0;
   background: var(--backdrop);
+}
+.palette.is-open .palette__backdrop {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }

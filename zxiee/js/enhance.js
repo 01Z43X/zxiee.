@@ -109,19 +109,43 @@
     });
   }
 
+  if (heroStage && hasIO) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        heroStage.classList.toggle('is-offscreen', !entry.isIntersecting);
+      });
+    }, { threshold: 0.02 }).observe(heroStage);
+  }
+
   if (heroStage && avatarShowcase && finePointer && !reduced.matches) {
+    var heroRaf = 0;
+    var heroEvent = null;
+
     heroStage.addEventListener('pointermove', function (event) {
       if (motionPaused || reduced.matches) return;
-      var rect = avatarShowcase.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      var px = Math.max(-0.6, Math.min(1.6, (event.clientX - rect.left) / rect.width));
-      var py = Math.max(-0.6, Math.min(1.6, (event.clientY - rect.top) / rect.height));
-      avatarShowcase.style.setProperty('--avatar-rx', ((py - 0.5) * -10).toFixed(2) + 'deg');
-      avatarShowcase.style.setProperty('--avatar-ry', ((px - 0.5) * 14).toFixed(2) + 'deg');
-      avatarShowcase.style.setProperty('--avatar-scale', '1.03');
+      heroEvent = event;
+      if (heroRaf) return;
+      heroRaf = window.requestAnimationFrame(function () {
+        heroRaf = 0;
+        if (!heroEvent || motionPaused) return;
+        var rect = avatarShowcase.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var px = Math.max(-0.6, Math.min(1.6, (heroEvent.clientX - rect.left) / rect.width));
+        var py = Math.max(-0.6, Math.min(1.6, (heroEvent.clientY - rect.top) / rect.height));
+        avatarShowcase.style.setProperty('--avatar-rx', ((py - 0.5) * -10).toFixed(2) + 'deg');
+        avatarShowcase.style.setProperty('--avatar-ry', ((px - 0.5) * 14).toFixed(2) + 'deg');
+        avatarShowcase.style.setProperty('--avatar-scale', '1.03');
+      });
     }, { passive: true });
 
-    heroStage.addEventListener('pointerleave', resetAvatarPose);
+    heroStage.addEventListener('pointerleave', function () {
+      if (heroRaf) {
+        window.cancelAnimationFrame(heroRaf);
+        heroRaf = 0;
+      }
+      heroEvent = null;
+      resetAvatarPose();
+    });
   }
 
   /* ---------------------------------------------------------
@@ -192,6 +216,7 @@
 
   /* ---------------------------------------------------------
      Mobile menu: owned by main.js; keep aria-expanded synced
+     + close on Escape or outside tap
      --------------------------------------------------------- */
   var mobileMenu = $('#mobileMenu');
   var burger = $('#burgerBtn');
@@ -200,6 +225,18 @@
       var open = mobileMenu.classList.contains('is-open');
       if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     }).observe(mobileMenu, { attributes: true, attributeFilter: ['class'] });
+
+    doc.addEventListener('click', function (event) {
+      if (!mobileMenu.classList.contains('is-open')) return;
+      if (mobileMenu.contains(event.target) || (burger && burger.contains(event.target))) return;
+      if (burger) burger.click();
+    });
+
+    doc.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && mobileMenu.classList.contains('is-open') && burger) {
+        burger.click();
+      }
+    });
   }
 
   /* ---------------------------------------------------------
@@ -224,16 +261,26 @@
   }
 
   /* ---------------------------------------------------------
-     Reveals
+     Reveals (also catches fast/anchor jumps past sections)
      --------------------------------------------------------- */
+  function revealPassed() {
+    var vh = window.innerHeight || 900;
+    $$('.reveal:not(.is-visible)').forEach(function (el) {
+      if (el.getBoundingClientRect().top < vh * 0.96) {
+        el.classList.add('is-visible');
+        if (revealObserver) revealObserver.unobserve(el);
+      }
+    });
+  }
+
   var revealObserver = hasIO
     ? new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
+          if (!entry.isIntersecting && entry.boundingClientRect.top >= 0) return;
           entry.target.classList.add('is-visible');
           revealObserver.unobserve(entry.target);
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+      }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' })
     : null;
 
   function observeReveals(root) {
@@ -246,17 +293,41 @@
         revealObserver.observe(el);
       }
     });
+    revealPassed();
   }
 
   observeReveals(doc);
+  window.addEventListener('scroll', revealPassed, { passive: true });
+  window.addEventListener('hashchange', function () {
+    window.requestAnimationFrame(revealPassed);
+  });
 
   /* ---------------------------------------------------------
-     Replace AI-style thin Lucide arrow circle on project cards
-     with clean Liquid Glass "Detail" label pill
+     Replace AI-style arrow on project cards with Liquid Glass "Detail" pill
+     and render helpful empty state for categories with 0 projects
      --------------------------------------------------------- */
+  var allProjectsMeta = [];
+
+  function snapshotProjectsCatalog(root) {
+    var cards = $$('.project-card', root);
+    if (!cards.length || allProjectsMeta.length >= cards.length) return;
+    allProjectsMeta = cards.map(function (card) {
+      var title = $('.project-card__title', card);
+      var tag = $('.project-card__tag', card);
+      var status = $('.project-card__status', card);
+      return {
+        id: card.dataset.id,
+        title: title ? title.textContent.trim() : '',
+        tag: tag ? tag.textContent.trim() : '',
+        status: status ? status.textContent.trim() : '',
+        category: card.dataset.category || ''
+      };
+    }).filter(function (p) { return p.title; });
+  }
+
   function upgradeProjectCards(root) {
     $$('.project-card__arrow', root).forEach(function (el) {
-      if (el.dataset.upgraded || el.tagName === 'SPAN') return;
+      if (el.dataset.upgraded === '1') return;
       var pill = doc.createElement('span');
       pill.className = 'project-card__arrow';
       pill.dataset.upgraded = '1';
@@ -265,33 +336,134 @@
     });
   }
 
-  upgradeProjectCards(doc);
-  doc.addEventListener('DOMContentLoaded', function () { upgradeProjectCards(doc); });
-  window.addEventListener('load', function () { upgradeProjectCards(doc); }, { once: true });
-
-  if (hasIO && window.MutationObserver) {
-    var grid = $('#projectsGrid');
-    if (grid) {
-      new MutationObserver(function () {
-        observeReveals(grid);
-        upgradeProjectCards(grid);
-      }).observe(grid, { childList: true, subtree: true });
+  function syncProjectsEmptyState(gridEl) {
+    if (!gridEl) return;
+    var hasCards = !!gridEl.querySelector('.project-card');
+    var existing = gridEl.querySelector('.projects-empty');
+    if (hasCards) {
+      if (existing) existing.remove();
+      return;
     }
+    if (existing) return;
+
+    var box = doc.createElement('div');
+    box.className = 'projects-empty';
+    var msg = doc.createElement('span');
+    msg.textContent = 'Belum ada proyek pada kategori ini.';
+    var resetBtn = doc.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'lg-glass lg-btn lg-btn--compact';
+    resetBtn.textContent = 'Tampilkan semua';
+    resetBtn.addEventListener('click', function () {
+      var allBtn = $('#filterBar [data-filter="all"]');
+      if (allBtn) allBtn.click();
+    });
+    box.appendChild(msg);
+    box.appendChild(resetBtn);
+    gridEl.appendChild(box);
+  }
+
+  upgradeProjectCards(doc);
+  snapshotProjectsCatalog(doc);
+  doc.addEventListener('DOMContentLoaded', function () {
+    upgradeProjectCards(doc);
+    snapshotProjectsCatalog(doc);
+    syncProjectsEmptyState($('#projectsGrid'));
+    revealPassed();
+  });
+  window.addEventListener('load', function () {
+    upgradeProjectCards(doc);
+    snapshotProjectsCatalog(doc);
+    syncProjectsEmptyState($('#projectsGrid'));
+    revealPassed();
+  }, { once: true });
+
+  var projectsGrid = $('#projectsGrid');
+  if (projectsGrid && window.MutationObserver) {
+    var gridSyncing = false;
+    new MutationObserver(function () {
+      if (gridSyncing) return;
+      gridSyncing = true;
+      try {
+        observeReveals(projectsGrid);
+        upgradeProjectCards(projectsGrid);
+        snapshotProjectsCatalog(projectsGrid);
+        syncProjectsEmptyState(projectsGrid);
+      } finally {
+        gridSyncing = false;
+      }
+    }).observe(projectsGrid, { childList: true, subtree: true });
   }
 
   /* ---------------------------------------------------------
-     Projects empty/error state guard (R-27)
+     Modal link guard (disable empty href on private/joki projects)
      --------------------------------------------------------- */
-  window.addEventListener('load', function () {
-    var gridEl = $('#projectsGrid');
-    if (!gridEl) return;
-    if (!gridEl.querySelector('.project-card') && !gridEl.querySelector('.projects-empty')) {
-      var msg = doc.createElement('p');
-      msg.className = 'projects-empty';
-      msg.textContent = 'Belum ada proyek yang dapat ditampilkan saat ini. Coba muat ulang halaman atau hubungi lewat email.';
-      gridEl.appendChild(msg);
-    }
-  }, { once: true });
+  var modalLink = $('#modalLink');
+  if (modalLink && window.MutationObserver) {
+    var syncModalLink = function () {
+      var href = (modalLink.getAttribute('href') || '').trim();
+      var labelSpan = $('span', modalLink) || modalLink;
+      if (!href || href === '#' || href.indexOf('http') !== 0) {
+        if (modalLink.hasAttribute('href')) modalLink.removeAttribute('href');
+        modalLink.setAttribute('aria-disabled', 'true');
+        modalLink.setAttribute('tabindex', '-1');
+        modalLink.classList.add('lg-btn--disabled');
+        labelSpan.textContent = 'Proyek privat (klien)';
+      } else {
+        modalLink.setAttribute('aria-disabled', 'false');
+        modalLink.removeAttribute('tabindex');
+        modalLink.classList.remove('lg-btn--disabled');
+        labelSpan.textContent = 'Mainkan di Roblox';
+      }
+    };
+    var linkSyncing = false;
+    new MutationObserver(function () {
+      if (linkSyncing) return;
+      linkSyncing = true;
+      try { syncModalLink(); } finally { linkSyncing = false; }
+    }).observe(modalLink, { attributes: true, attributeFilter: ['href'] });
+    syncModalLink();
+  }
+
+  /* ---------------------------------------------------------
+     Contact form validation guard (prevents empty novalidate submit)
+     --------------------------------------------------------- */
+  var contactForm = $('#contactForm');
+  var formNote = $('#formNote');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (event) {
+      var nameInput = $('#name', contactForm);
+      var emailInput = $('#email', contactForm);
+      var msgInput = $('#message', contactForm);
+      var nameVal = nameInput ? nameInput.value.trim() : '';
+      var emailVal = emailInput ? emailInput.value.trim() : '';
+      var msgVal = msgInput ? msgInput.value.trim() : '';
+
+      var errorField = null;
+      var errorMsg = '';
+      if (nameVal.length < 2) {
+        errorField = nameInput;
+        errorMsg = 'Mohon isi nama minimal 2 karakter.';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        errorField = emailInput;
+        errorMsg = 'Mohon masukkan alamat email yang valid.';
+      } else if (msgVal.length < 5) {
+        errorField = msgInput;
+        errorMsg = 'Mohon tulis detail pesan minimal 5 karakter.';
+      }
+
+      if (errorMsg) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (formNote) {
+          formNote.textContent = errorMsg;
+          formNote.classList.remove('is-success');
+          formNote.classList.add('is-error');
+        }
+        if (errorField && typeof errorField.focus === 'function') errorField.focus();
+      }
+    }, true);
+  }
 
   /* ---------------------------------------------------------
      Counters
@@ -338,39 +510,55 @@
   }
 
   /* ---------------------------------------------------------
-     Card tilt + spotlight (fine pointers only)
+     Card tilt (rAF throttled, fine pointers only)
      --------------------------------------------------------- */
   if (finePointer && !reduced.matches) {
     var tiltCard = null;
+    var cardRaf = 0;
+    var cardEvent = null;
 
     doc.addEventListener('pointermove', function (event) {
-      var card = event.target.closest ? event.target.closest('.project-card') : null;
-      if (!card) {
-        if (tiltCard) resetCard(tiltCard);
-        return;
-      }
-      if (tiltCard && tiltCard !== card) resetCard(tiltCard);
-      tiltCard = card;
+      cardEvent = event;
+      if (cardRaf) return;
+      cardRaf = window.requestAnimationFrame(function () {
+        cardRaf = 0;
+        if (!cardEvent) return;
+        var card = cardEvent.target && cardEvent.target.closest ? cardEvent.target.closest('.project-card') : null;
+        if (!card) {
+          if (tiltCard) {
+            resetCard(tiltCard);
+            tiltCard = null;
+          }
+          return;
+        }
+        if (tiltCard && tiltCard !== card) resetCard(tiltCard);
+        tiltCard = card;
 
-      var rect = card.getBoundingClientRect();
-      var px = (event.clientX - rect.left) / rect.width;
-      var py = (event.clientY - rect.top) / rect.height;
+        var rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var px = (cardEvent.clientX - rect.left) / rect.width;
+        var py = (cardEvent.clientY - rect.top) / rect.height;
 
-      card.style.setProperty('--rx', ((py - 0.5) * -6).toFixed(2) + 'deg');
-      card.style.setProperty('--ry', ((px - 0.5) * 7).toFixed(2) + 'deg');
-      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        card.style.setProperty('--rx', ((py - 0.5) * -6).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ((px - 0.5) * 7).toFixed(2) + 'deg');
+      });
     }, { passive: true });
 
     doc.addEventListener('pointerleave', function () {
-      if (tiltCard) resetCard(tiltCard);
+      if (cardRaf) {
+        window.cancelAnimationFrame(cardRaf);
+        cardRaf = 0;
+      }
+      cardEvent = null;
+      if (tiltCard) {
+        resetCard(tiltCard);
+        tiltCard = null;
+      }
     });
 
     function resetCard(card) {
       card.style.setProperty('--rx', '0deg');
       card.style.setProperty('--ry', '0deg');
-      card.style.setProperty('--mx', '50%');
-      card.style.setProperty('--my', '50%');
     }
   }
 
@@ -441,18 +629,33 @@
       { label: 'Buka profil Roblox', hint: 'Tautan', run: function () { window.open('https://www.roblox.com/id/users/2249908330/profile', '_blank', 'noopener'); } }
     ];
 
-    $$('.project-card').forEach(function (card) {
+    snapshotProjectsCatalog(doc);
+    var sourceList = allProjectsMeta.length ? allProjectsMeta : $$('.project-card').map(function (card) {
       var title = $('.project-card__title', card);
-      if (!title) return;
-      var id = card.dataset.id;
       var tag = $('.project-card__tag', card);
       var status = $('.project-card__status', card);
+      return {
+        id: card.dataset.id,
+        title: title ? title.textContent.trim() : '',
+        tag: tag ? tag.textContent.trim() : '',
+        status: status ? status.textContent.trim() : '',
+        category: card.dataset.category || ''
+      };
+    });
+
+    sourceList.forEach(function (proj) {
+      if (!proj.title) return;
       items.push({
-        label: title.textContent.trim(),
-        hint: 'Proyek' + (tag ? ' · ' + tag.textContent.trim() : ''),
-        keywords: [(tag && tag.textContent) || '', (status && status.textContent) || '', card.dataset.category || ''].join(' '),
+        label: proj.title,
+        hint: 'Proyek' + (proj.tag ? ' · ' + proj.tag : ''),
+        keywords: [proj.tag, proj.status, proj.category].join(' '),
         run: function () {
-          var fresh = id ? doc.querySelector('.project-card[data-id="' + id + '"]') : card;
+          var fresh = proj.id ? doc.querySelector('.project-card[data-id="' + proj.id + '"]') : null;
+          if (!fresh) {
+            var allBtn = $('#filterBar [data-filter="all"]');
+            if (allBtn) allBtn.click();
+            fresh = proj.id ? doc.querySelector('.project-card[data-id="' + proj.id + '"]') : null;
+          }
           if (fresh) fresh.click();
         }
       });
@@ -464,8 +667,9 @@
   function goTo(hash) {
     var target = doc.querySelector(hash);
     if (!target) return;
-    closePalette();
+    closePalette(false);
     target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    window.setTimeout(revealPassed, 120);
   }
 
   function renderPalette(query) {
@@ -491,7 +695,7 @@
       btn.children[0].textContent = item.label;
       btn.children[1].textContent = item.hint;
       btn.addEventListener('click', function () {
-        closePalette();
+        closePalette(false);
         item.run();
       });
       li.appendChild(btn);
@@ -513,9 +717,13 @@
     if (active) active.scrollIntoView({ block: 'nearest' });
   }
 
+  var prevOverflow = '';
+
   function openPalette() {
     if (!palette) return;
     lastFocus = doc.activeElement;
+    prevOverflow = doc.body.style.overflow;
+    doc.body.style.overflow = 'hidden';
     paletteItems = buildPaletteItems();
     activeIndex = 0;
     if (paletteInput) paletteInput.value = '';
@@ -527,11 +735,12 @@
     }, 60);
   }
 
-  function closePalette() {
+  function closePalette(restoreFocus) {
     if (!palette) return;
     palette.classList.remove('is-open');
     palette.setAttribute('aria-hidden', 'true');
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    doc.body.style.overflow = prevOverflow || '';
+    if (restoreFocus !== false && lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
 
   if (palette && paletteInput) {
@@ -558,7 +767,7 @@
       } else if (event.key === 'Enter') {
         event.preventDefault();
         var item = filtered[activeIndex];
-        if (item) { closePalette(); item.run(); }
+        if (item) { closePalette(false); item.run(); }
       } else if (event.key === 'Escape') {
         event.preventDefault();
         closePalette();
@@ -577,15 +786,4 @@
     });
   }
 
-  /* ---------------------------------------------------------
-     Icons
-     --------------------------------------------------------- */
-  function renderIcons() {
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      try { window.lucide.createIcons(); } catch (err) { /* icons are decorative */ }
-    }
-  }
-
-  renderIcons();
-  window.addEventListener('load', renderIcons, { once: true });
 })();
