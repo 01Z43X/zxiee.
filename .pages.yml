@@ -1,6 +1,17 @@
 media:
-  input: images/projects
-  output: images/projects
+  - name: images
+    label: Gambar Proyek
+    input: images/projects
+    output: images/projects
+    categories: [image]
+
+  - name: videos
+    label: Video Review
+    input: videos/projects
+    output: videos/projects
+    categories: [video]
+    extensions: [mp4, webm, mov]
+    maxsize: 25MB
 
 content:
   - name: about
@@ -72,6 +83,16 @@ content:
           - name: image
             label: Thumbnail Proyek
             type: image
+            options:
+              media: images
+          - name: videoUrl
+            label: Video Review via Link (YouTube / Shorts / URL MP4)
+            type: string
+          - name: videoFile
+            label: Upload File Video Review (MP4/WebM, maks 25MB)
+            type: file
+            options:
+              media: videos
           - name: shortDesc
             label: Ringkasan Kartu
             type: text

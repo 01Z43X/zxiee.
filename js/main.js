@@ -232,6 +232,10 @@
   var modalPriceWrap = $('#modalPriceWrap');
   var modalPriceLabel = $('#modalPriceLabel');
   var modalPrice = $('#modalPrice');
+  var modalMediaSwitch = $('#modalMediaSwitch');
+  var mediaTabPhoto = $('#mediaTabPhoto');
+  var mediaTabVideo = $('#mediaTabVideo');
+  var modalVideoSlot = $('#modalVideoSlot');
   var modalHighlights = $('#modalHighlights');
   var modalLink = $('#modalLink');
   var modalPrev = $('#modalPrev');
@@ -241,6 +245,9 @@
   var visibleProjects = allProjects.slice();
   var currentFilter = 'all';
   var activeModalIdx = 0;
+  var activeVideoSpec = null;
+  var activePosterSrc = '';
+  var activeProjectTitle = '';
   var prevModalOverflow = '';
   var lastModalFocus = null;
 
@@ -249,6 +256,83 @@
     var clean = String(src).trim();
     if (/^(https?:|data:)/i.test(clean)) return clean;
     return clean.replace(/^\/+/, '');
+  }
+
+  function parseVideoSource(project) {
+    var raw = String((project && (project.videoUrl || project.videoFile || project.video)) || '').trim();
+    if (!raw) return null;
+
+    var ytMatch = raw.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,15})/i);
+    if (ytMatch && ytMatch[1]) {
+      return {
+        kind: 'youtube',
+        src: 'https://www.youtube-nocookie.com/embed/' + ytMatch[1] + '?rel=0'
+      };
+    }
+    return {
+      kind: 'file',
+      src: /^(https?:|data:)/i.test(raw) ? raw : raw.replace(/^\/+/, '')
+    };
+  }
+
+  function clearModalVideo() {
+    if (modalVideoSlot) {
+      var vid = $('video', modalVideoSlot);
+      if (vid && typeof vid.pause === 'function') {
+        try { vid.pause(); } catch (err) { /* ignore */ }
+      }
+      modalVideoSlot.innerHTML = '';
+      modalVideoSlot.hidden = true;
+    }
+    if (modalImage) modalImage.hidden = false;
+    if (modalCategory) modalCategory.hidden = false;
+    if (mediaTabPhoto) {
+      mediaTabPhoto.classList.add('active');
+      mediaTabPhoto.setAttribute('aria-selected', 'true');
+    }
+    if (mediaTabVideo) {
+      mediaTabVideo.classList.remove('active');
+      mediaTabVideo.setAttribute('aria-selected', 'false');
+    }
+  }
+
+  function setModalMediaMode(mode) {
+    if (mode !== 'video' || !activeVideoSpec || !modalVideoSlot) {
+      clearModalVideo();
+      return;
+    }
+    if (modalImage) modalImage.hidden = true;
+    if (modalCategory) modalCategory.hidden = true;
+    modalVideoSlot.hidden = false;
+    modalVideoSlot.innerHTML = '';
+
+    if (activeVideoSpec.kind === 'youtube') {
+      var iframe = doc.createElement('iframe');
+      iframe.src = activeVideoSpec.src;
+      iframe.title = 'Video review ' + (activeProjectTitle || 'map');
+      iframe.loading = 'lazy';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.setAttribute('allowfullscreen', '');
+      modalVideoSlot.appendChild(iframe);
+    } else {
+      var video = doc.createElement('video');
+      video.src = activeVideoSpec.src;
+      if (activePosterSrc) video.poster = activePosterSrc;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('controlsList', 'nodownload');
+      modalVideoSlot.appendChild(video);
+    }
+
+    if (mediaTabPhoto) {
+      mediaTabPhoto.classList.remove('active');
+      mediaTabPhoto.setAttribute('aria-selected', 'false');
+    }
+    if (mediaTabVideo) {
+      mediaTabVideo.classList.add('active');
+      mediaTabVideo.setAttribute('aria-selected', 'true');
+    }
   }
 
   function getPriceMeta(project) {
@@ -364,6 +448,9 @@
       (Array.isArray(project.stack) ? project.stack : []).forEach(function (tag) {
         if (tag) stackWrap.appendChild(createEl('span', 'stack-pill', tag));
       });
+      if (parseVideoSource(project)) {
+        stackWrap.appendChild(createEl('span', 'stack-pill stack-pill--video', 'Video'));
+      }
       footer.appendChild(stackWrap);
 
       var action = createEl('span', 'project-card__arrow', 'Detail');
@@ -398,8 +485,14 @@
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var priceMeta = getPriceMeta(project);
 
+    activePosterSrc = normalizeImagePath(project.image);
+    activeProjectTitle = project.title || '';
+    activeVideoSpec = parseVideoSource(project);
+    clearModalVideo();
+    if (modalMediaSwitch) modalMediaSwitch.hidden = !activeVideoSpec;
+
     if (modalImage) {
-      modalImage.src = normalizeImagePath(project.image);
+      modalImage.src = activePosterSrc;
       modalImage.alt = 'Preview ' + (project.title || 'map');
     }
     if (modalCategory) {
@@ -457,12 +550,15 @@
 
   function closeModal() {
     if (!modal || !modal.classList.contains('is-open')) return;
+    clearModalVideo();
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     doc.body.style.overflow = prevModalOverflow || '';
     if (lastModalFocus && typeof lastModalFocus.focus === 'function') lastModalFocus.focus();
   }
 
+  if (mediaTabPhoto) mediaTabPhoto.addEventListener('click', function () { setModalMediaMode('photo'); });
+  if (mediaTabVideo) mediaTabVideo.addEventListener('click', function () { setModalMediaMode('video'); });
   if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
   if (modalClose) modalClose.addEventListener('click', closeModal);
   if (modalPrev) modalPrev.addEventListener('click', function () { renderModalContent(activeModalIdx - 1); });
@@ -484,17 +580,99 @@
   });
 
   /* ---------------------------------------------------------
-     Contact form demo feedback
+     Direct Email Contact Form (FormSubmit AJAX -> ozkae004@gmail.com)
      --------------------------------------------------------- */
   var contactForm = $('#contactForm');
+  var contactSubmit = $('#contactSubmit');
   var formNote = $('#formNote');
+  var OWNER_EMAIL = 'ozkae004@gmail.com';
+  var EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/' + OWNER_EMAIL;
+
+  function setFormNote(text, isSuccess, mailtoHref) {
+    if (!formNote) return;
+    formNote.textContent = text;
+    formNote.classList.toggle('is-success', Boolean(isSuccess));
+    formNote.classList.toggle('is-error', !isSuccess);
+    if (mailtoHref) {
+      var fallback = doc.createElement('a');
+      fallback.className = 'form-fallback';
+      fallback.href = mailtoHref;
+      fallback.textContent = 'Buka aplikasi email';
+      formNote.appendChild(fallback);
+    }
+  }
+
   if (contactForm && formNote) {
     contactForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      formNote.textContent = 'Pesan terkirim di form contoh ini. Untuk balas cepat, lanjut chat ke Discord StudioFantasy atau email ozkae004@gmail.com.';
-      formNote.classList.remove('is-error');
-      formNote.classList.add('is-success');
-      contactForm.reset();
+      var nameInput = $('#name', contactForm);
+      var emailInput = $('#email', contactForm);
+      var msgInput = $('#message', contactForm);
+      var nameVal = nameInput ? nameInput.value.trim() : '';
+      var emailVal = emailInput ? emailInput.value.trim() : '';
+      var msgVal = msgInput ? msgInput.value.trim() : '';
+
+      var submitSpan = contactSubmit ? ($('span', contactSubmit) || contactSubmit) : null;
+      var origBtnText = submitSpan ? submitSpan.textContent : 'Kirim ke email';
+      var mailtoHref = 'mailto:' + OWNER_EMAIL +
+        '?subject=' + encodeURIComponent('Pesan Portofolio dari ' + nameVal) +
+        '&body=' + encodeURIComponent('Nama: ' + nameVal + '\nEmail: ' + emailVal + '\n\n' + msgVal);
+
+      if (contactSubmit) {
+        contactSubmit.disabled = true;
+        contactSubmit.setAttribute('aria-busy', 'true');
+        if (submitSpan) submitSpan.textContent = 'Mengirim...';
+      }
+      formNote.classList.remove('is-error', 'is-success');
+      formNote.textContent = 'Mengirim pesan ke ' + OWNER_EMAIL + '...';
+
+      if (typeof window.fetch !== 'function') {
+        window.location.href = mailtoHref;
+        return;
+      }
+
+      window.fetch(EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          message: msgVal,
+          _subject: 'Pesan Baru dari Portofolio zxiee.',
+          _replyto: emailVal,
+          _template: 'table'
+        })
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          var ok = result.ok && result.data && (result.data.success === true || result.data.success === 'true');
+          var apiMsg = String((result.data && result.data.message) || '');
+          if (ok) {
+            setFormNote('Pesan berhasil dikirim ke ' + OWNER_EMAIL + '. Terima kasih!', true);
+            contactForm.reset();
+          } else if (/activate|confirm/i.test(apiMsg)) {
+            setFormNote('Pesan menunggu aktivasi email pertama di inbox/spam ' + OWNER_EMAIL + '. ', false, mailtoHref);
+          } else {
+            setFormNote('Pengiriman otomatis gagal sementara. ', false, mailtoHref);
+          }
+        })
+        .catch(function () {
+          setFormNote('Koneksi pengiriman diblokir atau offline. ', false, mailtoHref);
+        })
+        .finally(function () {
+          if (contactSubmit) {
+            contactSubmit.disabled = false;
+            contactSubmit.removeAttribute('aria-busy');
+            if (submitSpan) submitSpan.textContent = origBtnText;
+          }
+        });
     });
   }
 

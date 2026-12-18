@@ -7,12 +7,12 @@
   <meta name="description" content="Portofolio Zxiee. Pembuatan map Roblox Studio, jasa joki building, serta katalog map siap jual dan map terjual.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0E0B0D">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co; frame-src https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' https:; object-src 'none'; base-uri 'self';">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0B0D'/%3E%3Cpath d='M10 10h12l-12 12h12' fill='none' stroke='%23E8A6C2' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/avatar.webp" as="image" type="image/webp">
+  <link rel="preload" href="images/avatar-dark.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="css/fonts.css">
 
   <script src="js/protection.js" defer></script>
@@ -116,21 +116,33 @@
           <div class="avatar3d" id="avatarShowcase">
             <div class="avatar3d__zoom" id="a3dZoom">
               <div class="avatar3d__body idle" id="a3dBody">
-                <img class="avatar3d__depth" id="a3dDepth" src="images/avatar-depth.webp" alt="" aria-hidden="true" width="341" height="512" decoding="async">
-                <picture>
-                  <source srcset="images/avatar.webp" type="image/webp">
-                  <img
-                    id="heroAvatar"
-                    class="avatar3d__main"
-                    src="images/avatar.png"
-                    alt="Avatar Roblox Zxiee dengan tanduk bunga sakura, pita merah muda, dan gaun kotak-kotak hijau mint"
-                    width="682"
-                    height="1024"
-                    fetchpriority="high"
-                    decoding="async"
-                    draggable="false"
-                  >
-                </picture>
+                <img
+                  class="avatar3d__depth"
+                  id="a3dDepth"
+                  src="images/avatar-dark-depth.webp"
+                  data-dark-src="images/avatar-dark-depth.webp"
+                  data-light-src="images/avatar-depth.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width="512"
+                  height="420"
+                  decoding="async"
+                >
+                <img
+                  id="heroAvatar"
+                  class="avatar3d__main"
+                  src="images/avatar-dark.webp"
+                  data-dark-src="images/avatar-dark.webp"
+                  data-light-src="images/avatar.webp"
+                  data-dark-alt="Avatar Roblox Zxiee tema gelap dengan mahkota duri, armor hitam aksen merah menyala, dan pedang"
+                  data-light-alt="Avatar Roblox Zxiee dengan tanduk bunga sakura, pita merah muda, dan gaun kotak-kotak hijau mint"
+                  alt="Avatar Roblox Zxiee tema gelap dengan mahkota duri, armor hitam aksen merah menyala, dan pedang"
+                  width="960"
+                  height="787"
+                  fetchpriority="high"
+                  decoding="async"
+                  draggable="false"
+                >
                 <div class="avatar3d__shine" id="a3dShine" aria-hidden="true"></div>
               </div>
             </div>
@@ -346,9 +358,34 @@
           <button class="lg-glass lg-btn copy-email" id="copyEmail" type="button" data-email="ozkae004@gmail.com">
             <span>Salin alamat email</span>
           </button>
+
+          <div class="support-card reveal" aria-label="Dukungan donasi QRIS">
+            <img
+              class="support-card__qr"
+              src="images/qris-support.webp"
+              alt="Kode QRIS Studio Fantasy untuk dukungan donasi"
+              width="84"
+              height="118"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="support-card__body">
+              <span class="support-card__eyebrow">Dukungan · QRIS</span>
+              <h3 class="support-card__title">Studio Fantasy</h3>
+              <p class="support-card__desc">Scan QRIS untuk dukung karya dan map gratis.</p>
+              <div class="support-card__actions">
+                <button class="lg-glass lg-btn lg-btn--compact" id="qrisZoomOpen" type="button">
+                  <span>Perbesar QRIS</span>
+                </button>
+                <a class="lg-glass lg-btn lg-btn--compact" href="images/qris-support.webp" download="QRIS-Studio-Fantasy.webp">
+                  <span>Simpan QR</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <form class="contact-form reveal" id="contactForm" novalidate>
+        <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/ajax/ozkae004@gmail.com" method="POST" novalidate>
           <div class="form-row">
             <label for="name">Nama</label>
             <input type="text" id="name" name="name" placeholder="Nama kamu" autocomplete="name" required>
@@ -361,10 +398,10 @@
             <label for="message">Pesan</label>
             <textarea id="message" name="message" rows="5" placeholder="Tulis nama map yang diminati atau detail pesanan joki." required></textarea>
           </div>
-          <button type="submit" class="lg-glass lg-btn lg-btn--primary lg-btn--full">
-            <span>Kirim pesan</span>
+          <button type="submit" id="contactSubmit" class="lg-glass lg-btn lg-btn--primary lg-btn--full">
+            <span>Kirim ke email</span>
           </button>
-          <p class="form-note" id="formNote" role="status">Form demo belum terhubung ke server. Untuk chat cepat, hubungi Discord StudioFantasy atau email ozkae004@gmail.com.</p>
+          <p class="form-note" id="formNote" role="status">Pesan dari form ini dikirim langsung ke email ozkae004@gmail.com.</p>
         </form>
       </div>
     </section>
@@ -397,7 +434,12 @@
         </svg>
       </button>
       <div class="project-modal__media">
+        <div class="project-modal__media-switch" id="modalMediaSwitch" role="tablist" aria-label="Tampilan media map" hidden>
+          <button type="button" class="lg-glass lg-pill media-tab active" id="mediaTabPhoto" role="tab" aria-selected="true" data-media-tab="photo">Foto</button>
+          <button type="button" class="lg-glass lg-pill media-tab" id="mediaTabVideo" role="tab" aria-selected="false" data-media-tab="video">Video review</button>
+        </div>
         <img id="modalImage" src="" alt="" width="800" height="500">
+        <div class="project-modal__video" id="modalVideoSlot" hidden></div>
         <div class="project-modal__media-tag" id="modalCategory">Scripting</div>
       </div>
       <div class="project-modal__body">
@@ -440,6 +482,28 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qris-modal" id="qrisModal" aria-hidden="true">
+    <div class="qris-modal__backdrop" id="qrisBackdrop"></div>
+    <div class="qris-modal__panel" role="dialog" aria-modal="true" aria-labelledby="qrisTitle">
+      <button class="lg-glass lg-icon qris-modal__close" id="qrisClose" type="button" aria-label="Tutup QRIS">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <span class="qris-modal__eyebrow">Dukungan · QRIS</span>
+      <h3 class="qris-modal__title" id="qrisTitle">Studio Fantasy</h3>
+      <p class="qris-modal__sub">Scan lewat e-wallet atau mobile banking apa saja berlogo QRIS.</p>
+      <div class="qris-modal__frame">
+        <img src="images/qris-support.webp" alt="QRIS Studio Fantasy NMID ID1026608270439 A01" width="720" height="1014" loading="lazy" decoding="async">
+      </div>
+      <div class="qris-modal__actions">
+        <a href="images/qris-support.webp" download="QRIS-Studio-Fantasy.webp" class="lg-glass lg-btn lg-btn--primary lg-btn--full">
+          <span>Simpan gambar QRIS</span>
+        </a>
       </div>
     </div>
   </div>
