@@ -152,6 +152,27 @@
         "Tersedia 500 playlist lagu di dalam map"
       ],
       "link": "https://www.roblox.com/share?code=ecfac90cf47d03438517586a5119602c&type=ExperienceDetails&stamp=1797568639578"
+    },
+    {
+      "title": "SANTA EVENT QUIZ",
+      "status": "Dijual",
+      "price": "50.000",
+      "category": "Jual Map",
+      "image": "images/projects/RobloxScreenShot20261210_001514894.png",
+      "shortDesc": "Sebuah fitur minigame untuk event marry crismistmas",
+      "desc": "Sebuah fitur minigame untuk event marry crismistmas:\n1. Menjawab pertanyaan dari santa\n2. Mendapatkan pujian dari santa\n3. Mendapatkan Hadiah dari santa",
+      "role": "Asset Fitur",
+      "genre": "Sosial, Hangout",
+      "year": "2026",
+      "stack": [
+        "Assets",
+        "Paid Assets"
+      ],
+      "highlights": [
+        "Mendapatkan pertanyaan dari santa",
+        "Menjawab Pertayaan dari santa",
+        "Mendapatkan Hadiah dari santa"
+      ]
     }
   ]
 }
