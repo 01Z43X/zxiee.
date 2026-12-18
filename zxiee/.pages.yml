@@ -31,10 +31,10 @@ content:
       - name: projects
         label: Daftar Proyek
         type: object
-        list: true
-        collapsible:
-          collapsed: true
-          summary: "{fields.title} ({fields.status})"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title} ({fields.status})"
         fields:
           - name: title
             label: Nama Proyek

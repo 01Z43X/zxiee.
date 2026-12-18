@@ -76,6 +76,12 @@
 
   <main id="main">
     <section class="viewport-section" id="home">
+      <div class="hero-backdrop" aria-hidden="true">
+        <picture>
+          <source srcset="images/hero-character.webp" type="image/webp">
+          <img id="heroCharacter" src="images/hero-character.png" alt="" width="1360" height="544" fetchpriority="low" decoding="async">
+        </picture>
+      </div>
       <div class="hero-shell">
         <div class="hero">
           <p class="hero__kicker">
@@ -140,19 +146,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="world-strip reveal" aria-label="Potongan momen dari map dan komunitas">
-      <figure class="world-strip__figure">
-        <picture>
-          <source srcset="images/hero-character.webp" type="image/webp">
-          <img id="heroCharacter" src="images/hero-character.png" alt="Kolase momen dari map Roblox, komunitas, dan karakter yang dibuat Zxiee" width="1983" height="793" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="world-strip__caption">
-          <span class="world-strip__label">Di balik layar</span>
-          <p>Potongan momen dari map, komunitas, dan karakter yang pernah saya bangun.</p>
-        </figcaption>
-      </figure>
     </section>
 
     <section class="section about-section" id="about">
