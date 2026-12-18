@@ -310,15 +310,6 @@ button:disabled,
   color: var(--glass-primary-fg);
 }
 
-.motion-icon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-.motion-icon--play { display: none; }
-#motionToggle[aria-pressed="true"] .motion-icon--pause { display: none; }
-#motionToggle[aria-pressed="true"] .motion-icon--play { display: block; }
-
 /* =========================================================
    Navbar
    ========================================================= */
@@ -509,7 +500,7 @@ button:disabled,
   min-height: 100dvh;
   display: flex;
   align-items: center;
-  padding: calc(var(--nav-h) + 28px) var(--gutter) 64px;
+  padding: calc(var(--nav-h) + 10px) var(--gutter) 24px;
   overflow: hidden;
   background: var(--ink);
 }
@@ -557,9 +548,9 @@ button:disabled,
   max-width: var(--max);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   align-items: center;
-  gap: clamp(28px, 4vw, 64px);
+  gap: clamp(24px, 3.5vw, 52px);
 }
 
 .hero {
@@ -650,16 +641,18 @@ button:disabled,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 0 12px;
+  padding: 4px 0;
+  contain: layout style;
 }
 
 .avatar3d {
-  --w: clamp(300px, 37vw, 480px);
+  --w: clamp(330px, 41vw, 524px);
   position: relative;
   width: var(--w);
   aspect-ratio: 2 / 3;
   margin: auto;
   perspective: 1100px;
+  isolation: isolate;
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
@@ -688,7 +681,6 @@ button:disabled,
 .avatar3d__body.idle {
   animation: a3d-float 6s ease-in-out infinite;
 }
-.hero__stage.is-motion-paused .avatar3d__body.idle,
 .hero__stage.is-offscreen .avatar3d__body.idle {
   animation-play-state: paused;
 }
@@ -709,24 +701,20 @@ button:disabled,
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
+  backface-visibility: hidden;
 }
 .avatar3d__body picture {
   display: block;
   transform: translateZ(30px);
 }
 
-/* Bayangan lembut di belakang (tanpa garis), memberi kesan kedalaman */
+/* Bayangan lembut di belakang (pre-baked ke avatar-depth.webp agar nol filter blur GPU tiap frame) */
 .avatar3d__depth {
   transform: translateZ(-50px) scale(1.02);
-  filter: blur(14px) brightness(0.55) saturate(1.4);
   opacity: 0.4;
 }
 :root[data-theme="light"] .avatar3d__depth {
   opacity: 0.24;
-}
-
-.avatar3d__main {
-  filter: contrast(1.04) saturate(1.1);
 }
 
 /* Kilau mengikuti kursor/sentuhan, bentuknya mengikuti siluet avatar */
@@ -736,14 +724,6 @@ button:disabled,
   background: radial-gradient(circle at var(--mx, 50%) var(--my, 25%), rgba(255, 255, 255, 0.9), transparent 50%);
   -webkit-mask: var(--img) center / contain no-repeat;
           mask: var(--img) center / contain no-repeat;
-}
-
-.stage-controls {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  justify-content: center;
-  margin-top: 8px;
 }
 
 /* =========================================================
@@ -1626,7 +1606,7 @@ button:disabled,
   .project-modal__panel { grid-template-columns: 1fr; max-height: 90vh; }
   .project-modal__media { min-height: 240px; max-height: 300px; }
 
-  .avatar3d { --w: clamp(270px, 42vw, 380px); }
+  .avatar3d { --w: clamp(320px, 48vw, 440px); }
 }
 
 @media (max-width: 760px) {
@@ -1653,7 +1633,7 @@ button:disabled,
   .hero-shell { grid-template-columns: 1fr; gap: 32px; }
   .hero { max-width: 100%; }
   .hero__stage { padding: 8px 0; }
-  .avatar3d { --w: min(300px, 78vw); }
+  .avatar3d { --w: min(360px, 88vw); }
 
   .hero__title { font-size: clamp(2.25rem, 10vw, 3.4rem); }
   .hero__subtitle { max-width: 100%; }
