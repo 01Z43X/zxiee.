@@ -51,6 +51,37 @@
     }
   }
 
+  function syncAvatarTheme(theme) {
+    var mainImg = $('#heroAvatar');
+    var depthImg = $('#a3dDepth');
+    var shineEl = $('#a3dShine');
+    var isLight = theme === 'light';
+
+    if (mainImg) {
+      var nextSrc = mainImg.getAttribute(isLight ? 'data-light-src' : 'data-dark-src');
+      var nextAlt = mainImg.getAttribute(isLight ? 'data-light-alt' : 'data-dark-alt');
+      if (nextSrc && mainImg.getAttribute('src') !== nextSrc) {
+        mainImg.setAttribute('src', nextSrc);
+      }
+      if (nextAlt) mainImg.setAttribute('alt', nextAlt);
+      mainImg.setAttribute('width', isLight ? '682' : '960');
+      mainImg.setAttribute('height', isLight ? '1024' : '787');
+      if (shineEl) {
+        var resolvedUrl = mainImg.currentSrc || mainImg.src;
+        if (resolvedUrl) shineEl.style.setProperty('--img', 'url("' + resolvedUrl + '")');
+      }
+    }
+
+    if (depthImg) {
+      var nextDepth = depthImg.getAttribute(isLight ? 'data-light-src' : 'data-dark-src');
+      if (nextDepth && depthImg.getAttribute('src') !== nextDepth) {
+        depthImg.setAttribute('src', nextDepth);
+      }
+      depthImg.setAttribute('width', isLight ? '341' : '512');
+      depthImg.setAttribute('height', isLight ? '512' : '420');
+    }
+  }
+
   function applyTheme(theme, persist) {
     var next = theme === 'light' ? 'light' : 'dark';
     doc.documentElement.setAttribute('data-theme', next);
@@ -60,6 +91,7 @@
       themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
       themeToggle.setAttribute('aria-label', isLight ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
     }
+    syncAvatarTheme(next);
     if (persist) {
       try { window.localStorage.setItem(THEME_KEY, next); } catch (err) { /* ignore storage restrictions */ }
     }
@@ -778,6 +810,45 @@
   }
 
   /* ---------------------------------------------------------
+     QRIS Donation Lightbox Modal
+     --------------------------------------------------------- */
+  var qrisModal = $('#qrisModal');
+  var qrisOpen = $('#qrisZoomOpen');
+  var qrisClose = $('#qrisClose');
+  var qrisBackdrop = $('#qrisBackdrop');
+  var prevQrisOverflow = '';
+  var lastQrisFocus = null;
+
+  function openQrisModal() {
+    if (!qrisModal) return;
+    lastQrisFocus = doc.activeElement;
+    prevQrisOverflow = doc.body.style.overflow;
+    qrisModal.classList.add('is-open');
+    qrisModal.setAttribute('aria-hidden', 'false');
+    doc.body.style.overflow = 'hidden';
+    window.setTimeout(function () {
+      if (qrisModal.classList.contains('is-open') && qrisClose) qrisClose.focus();
+    }, 50);
+  }
+
+  function closeQrisModal() {
+    if (!qrisModal || !qrisModal.classList.contains('is-open')) return;
+    qrisModal.classList.remove('is-open');
+    qrisModal.setAttribute('aria-hidden', 'true');
+    doc.body.style.overflow = prevQrisOverflow || '';
+    if (lastQrisFocus && typeof lastQrisFocus.focus === 'function') lastQrisFocus.focus();
+  }
+
+  if (qrisOpen && qrisModal) qrisOpen.addEventListener('click', openQrisModal);
+  if (qrisClose) qrisClose.addEventListener('click', closeQrisModal);
+  if (qrisBackdrop) qrisBackdrop.addEventListener('click', closeQrisModal);
+  doc.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && qrisModal && qrisModal.classList.contains('is-open')) {
+      closeQrisModal();
+    }
+  });
+
+  /* ---------------------------------------------------------
      Command palette
      --------------------------------------------------------- */
   var palette = $('#commandPalette');
@@ -802,6 +873,7 @@
       { label: 'Ganti tema (Terang / Gelap)', hint: 'Aksi', run: function () { if (themeToggle) themeToggle.click(); } },
       { label: 'Kembali ke atas', hint: 'Aksi', run: function () { window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }); } },
       { label: 'Salin email', hint: 'Aksi', run: function () { if (copyBtn) copyBtn.click(); } },
+      { label: 'Dukungan QRIS Studio Fantasy', hint: 'Aksi', run: function () { if (qrisOpen) qrisOpen.click(); } },
       { label: 'Buka GitHub', hint: 'Tautan', run: function () { window.open('https://github.com/01Z43X', '_blank', 'noopener'); } },
       { label: 'Buka Discord', hint: 'Tautan', run: function () { window.open('https://discord.gg/k5sW2RhJUQ', '_blank', 'noopener'); } },
       { label: 'Buka profil Roblox', hint: 'Tautan', run: function () { window.open('https://www.roblox.com/id/users/2249908330/profile', '_blank', 'noopener'); } }
