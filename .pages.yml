@@ -1,0 +1,101 @@
+media:
+  input: images/projects
+  output: images/projects
+
+content:
+  - name: about
+    label: Statistik Tentang
+    type: file
+    path: data/about.json
+    format: json
+    fields:
+      - name: completedProjects
+        label: Proyek selesai (contoh 12+)
+        type: string
+        required: true
+      - name: yearsExperience
+        label: Tahun pengalaman (contoh 2)
+        type: string
+        required: true
+      - name: totalVisits
+        label: Total visit game (contoh 15.4K+)
+        type: string
+        required: true
+
+  - name: projects
+    label: Proyek & Karya
+    type: file
+    path: data/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Daftar Proyek
+        type: object
+        list: true
+        collapsible:
+          collapsed: true
+          summary: "{fields.title} ({fields.status})"
+        fields:
+          - name: title
+            label: Nama Proyek
+            type: string
+            required: true
+          - name: status
+            label: Status Proyek
+            type: select
+            required: true
+            default: Rilis
+            options:
+              creatable: true
+              values:
+                - Rilis
+                - Joki
+                - Proses
+                - Selesai
+                - Arsip
+          - name: category
+            label: Kategori Filter
+            type: select
+            required: true
+            default: Map Rilis
+            options:
+              creatable: true
+              values:
+                - Map Rilis
+                - Jasa Joki
+                - Scripting
+                - Building
+                - UI/UX
+          - name: image
+            label: Thumbnail Proyek
+            type: image
+          - name: shortDesc
+            label: Ringkasan Kartu
+            type: text
+            required: true
+          - name: desc
+            label: Deskripsi Lengkap (Detail Modal)
+            type: text
+          - name: role
+            label: Peran
+            type: string
+            default: World Builder
+          - name: genre
+            label: Genre
+            type: string
+            default: Sosial, Hangout
+          - name: year
+            label: Tahun
+            type: string
+            default: "2026"
+          - name: stack
+            label: Tag Kartu (maks 2-3)
+            type: string
+            list: true
+          - name: highlights
+            label: Poin Highlight Fitur
+            type: string
+            list: true
+          - name: link
+            label: Link Roblox (kosongkan jika proyek privat)
+            type: string

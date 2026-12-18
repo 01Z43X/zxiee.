@@ -1,0 +1,136 @@
+{
+  "projects": [
+    {
+      "title": "Relapse Danau Fantasy",
+      "status": "Rilis",
+      "category": "Map Rilis",
+      "image": "images/projects/project-1.jpg",
+      "shortDesc": "Relapse Danau Fantasy adalah map hangout bertema fantasy.",
+      "desc": "Relapse Danau Fantasy adalah proyek map hangout dengan tema danau fantasy yang sedang dalam tahap BETA. Fokus utama saya adalah menciptakan atmosfer magis lewat desain lingkungan, lighting dinamis, dan interaksi sederhana seperti day-night cycle.",
+      "role": "MAP",
+      "genre": "Sosial, Fantasy, Hangout",
+      "year": "2026",
+      "stack": [
+        "Sosial",
+        "Fantasy"
+      ],
+      "highlights": [
+        "Mancing interaktif dengan animasi kail & ikan",
+        "Mulung sampah di sekitar danau untuk hadiah kecil",
+        "Nambang batu di area pegunungan",
+        "Suasana romantis dan santai dengan musik ambient dan lighting dinamis"
+      ],
+      "link": "https://www.roblox.com/id/games/99238671961622/Relapse-Danau-Fantasy"
+    },
+    {
+      "title": "Ngaji Santri",
+      "status": "Rilis",
+      "category": "Map Rilis",
+      "image": "images/projects/project-2.jpg",
+      "shortDesc": "Map ngaji adalah map dakwah.",
+      "desc": "Map Ngaji Santri adalah map dakwah yang berfokus pada pengalaman bermain dalam konteks pendidikan dan spiritual.",
+      "role": "MAP Dakwah",
+      "genre": "dakwah, pendidikan, spiritual",
+      "year": "2025",
+      "stack": [
+        "dakwah",
+        "pendidikan"
+      ],
+      "highlights": [
+        "Area belajar interaktif dengan papan tulis dan buku digital",
+        "player bisa duduk di karpet dan mendengarkan ceramah singkat",
+        "Tersedia quiz singkat untuk menguji pengetahuan setelah ceramah",
+        "Desain lingkungan yang menenangkan dengan elemen alam dan arsitektur tradisional"
+      ],
+      "link": "https://www.roblox.com/id/games/108492504425083/NGAJI-SANTRI"
+    },
+    {
+      "title": "Kampung passobis",
+      "status": "Rilis",
+      "category": "Map Rilis",
+      "image": "images/projects/project-3.jpg",
+      "shortDesc": "Kampung Passobis adalah map hangout nuansa kampung indonesia",
+      "desc": "Kampung passobis adalah map hangout dengan tema kampung indonesia yang memiliki fitur cocok untuk bersosialisasi dan bermain santai. Saya bertanggung jawab untuk merancang dan membangun lingkungan kampung yang kaya akan detail, termasuk rumah tradisional, jalan setapak, dan area interaktif seperti warung kopi dan lapangan bermain.",
+      "role": "MAP DIJUAL",
+      "genre": "Sosial, Hangout",
+      "year": "2026",
+      "stack": [
+        "Sosial",
+        "Hangout"
+      ],
+      "highlights": [
+        "Sistem Sawah| Tanam, rawat, dan panen hasil pertanian",
+        "Sistem Mancing|  Tangkap berbagai jenis ikan di kolam & sungai",
+        "Sistem Mulung|  Cari barang bekas untuk dijual & menghasilkan uang",
+        "Sistem Rongsok / Rayap"
+      ],
+      "link": "https://www.roblox.com/id/games/83463748383799/KAMPUNG-PASOBIS"
+    },
+    {
+      "title": "Building Forum kajian",
+      "status": "Joki",
+      "category": "Building",
+      "image": "images/projects/project-4.jpg",
+      "shortDesc": "Jasa joki building untuk klien: bagunan forum kajian.",
+      "desc": "Jasa joki building untuk klien: bagunan forum kajian.",
+      "role": "Building (Joki)",
+      "genre": "joki, building, Roblox Studio",
+      "year": "2024",
+      "stack": [
+        "joki",
+        "building"
+      ],
+      "highlights": [
+        "Bangunan forum kajian dengan desain interior dan eksterior yang sesuai permintaan klien",
+        "Menggunakan modular building untuk efisiensi pembangunan",
+        "Detail interior seperti kursi, podium, dan dekorasi sesuai tema",
+        "Optimasi bangunan agar ringan dan lancar di Roblox Studio"
+      ],
+      "link": ""
+    },
+    {
+      "title": "TANAH HITAM",
+      "status": "Rilis",
+      "category": "Map Rilis",
+      "image": "images/projects/project-5.jpg",
+      "shortDesc": "Tanah Hitam adalah map dugem dengan outdoor club, bar.",
+      "desc": "Tanah Hitam adalah map dugem dengan outdoor club, bar, dan area lounge. Saya bertanggung jawab untuk membangun lingkungan yang realistis dan menarik, termasuk pencahayaan dinamis, tekstur PBR, dan detail interior yang mendukung suasana malam hari.",
+      "role": "World Builder",
+      "genre": "Sosial, Dugem",
+      "year": "2026",
+      "stack": [
+        "Sosial",
+        "Dugem"
+      ],
+      "highlights": [
+        "Outdoor club dengan panggung DJ dan area dansa",
+        "Bar dengan berbagai minuman dan interaksi sederhana",
+        "Area lounge dengan sofa dan pencahayaan ambient",
+        "Efek pencahayaan dinamis untuk menciptakan suasana malam yang hidup"
+      ],
+      "link": "https://www.roblox.com/id/games/119268125428995/TANAH-HITAM"
+    },
+    {
+      "title": "Bukit HTS",
+      "status": "Rilis",
+      "category": "Map Rilis",
+      "image": "images/projects/project-6.jpg",
+      "shortDesc": "Bukit HTS adalah map gunung dengan pemandangan indah.",
+      "desc": "Bukit HTS adalah map gunung yang menawarkan pemandangan indah dan area hiking yang menarik. Saya bertanggung jawab untuk merancang lingkungan yang realistis dan menarik, termasuk detail topografi, vegetasi, dan pencahayaan yang mendukung suasana alami.",
+      "role": "World Builder",
+      "genre": "Adventure, Nature, Exploration",
+      "year": "2025",
+      "stack": [
+        "Adventure",
+        "Nature"
+      ],
+      "highlights": [
+        "Jalur hiking dengan pemandangan alam yang menakjubkan",
+        "Area perkemahan dengan tenda dan api unggun",
+        "Vegetasi yang beragam dan realistis",
+        "Efek cuaca dinamis untuk pengalaman yang lebih imersif"
+      ],
+      "link": "https://www.roblox.com/id/games/6152705342/Bukit-HTS"
+    }
+  ]
+}
