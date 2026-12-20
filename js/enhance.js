@@ -64,8 +64,8 @@
         mainImg.setAttribute('src', nextSrc);
       }
       if (nextAlt) mainImg.setAttribute('alt', nextAlt);
-      mainImg.setAttribute('width', isLight ? '682' : '1228');
-      mainImg.setAttribute('height', isLight ? '1024' : '1007');
+      mainImg.setAttribute('width', isLight ? '1389' : '1228');
+      mainImg.setAttribute('height', '1007');
       if (shineEl) {
         var resolvedUrl = mainImg.currentSrc || mainImg.src;
         if (resolvedUrl) shineEl.style.setProperty('--img', 'url("' + resolvedUrl + '")');
@@ -77,8 +77,8 @@
       if (nextDepth && depthImg.getAttribute('src') !== nextDepth) {
         depthImg.setAttribute('src', nextDepth);
       }
-      depthImg.setAttribute('width', isLight ? '341' : '614');
-      depthImg.setAttribute('height', isLight ? '512' : '504');
+      depthImg.setAttribute('width', isLight ? '694' : '614');
+      depthImg.setAttribute('height', '504');
     }
   }
 
@@ -129,7 +129,7 @@
 
   function syncAvatarMask() {
     if (!a3dMain || !a3dShine) return;
-    var resolved = a3dMain.currentSrc || a3dMain.getAttribute('src') || 'images/avatar.png';
+    var resolved = a3dMain.currentSrc || a3dMain.getAttribute('src') || 'images/avatar-dark.webp';
     a3dShine.style.setProperty('--img', 'url("' + resolved + '")');
   }
 

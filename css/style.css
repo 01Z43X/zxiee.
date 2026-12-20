@@ -649,12 +649,6 @@ button:disabled,
   margin-bottom: -46px;
   contain: layout;
 }
-:root[data-theme="light"] .hero__stage {
-  align-self: center;
-  justify-content: center;
-  padding: 4px 0;
-  margin-bottom: 0;
-}
 
 .avatar3d {
   --w: clamp(560px, 53vw, 790px);
@@ -672,10 +666,8 @@ button:disabled,
   user-select: none;
 }
 :root[data-theme="light"] .avatar3d {
-  --w: clamp(330px, 41vw, 524px);
-  max-width: 100%;
-  aspect-ratio: 2 / 3;
-  margin: auto;
+  --w: clamp(633px, 60vw, 893px);
+  aspect-ratio: 1389 / 1007;
 }
 
 .avatar3d__zoom {
@@ -685,9 +677,6 @@ button:disabled,
   transform-origin: center bottom;
   transform: scale(var(--avatar-zoom, 1));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-:root[data-theme="light"] .avatar3d__zoom {
-  transform-origin: center center;
 }
 .avatar3d.is-interacting .avatar3d__zoom {
   transition: none;
@@ -702,9 +691,6 @@ button:disabled,
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.15s ease-out;
   will-change: transform;
-}
-:root[data-theme="light"] .avatar3d__body {
-  transform-origin: center center;
 }
 .avatar3d__body.idle {
   animation: a3d-float 6s ease-in-out infinite;
@@ -731,10 +717,6 @@ button:disabled,
   -webkit-user-drag: none;
   backface-visibility: hidden;
 }
-:root[data-theme="light"] .avatar3d img,
-:root[data-theme="light"] .avatar3d__shine {
-  object-position: center center;
-}
 .avatar3d__main {
   transform: translateZ(30px);
 }
@@ -755,10 +737,6 @@ button:disabled,
   background: radial-gradient(circle at var(--mx, 50%) var(--my, 25%), rgba(255, 255, 255, 0.9), transparent 50%);
   -webkit-mask: var(--img) center bottom / contain no-repeat;
           mask: var(--img) center bottom / contain no-repeat;
-}
-:root[data-theme="light"] .avatar3d__shine {
-  -webkit-mask: var(--img) center center / contain no-repeat;
-          mask: var(--img) center center / contain no-repeat;
 }
 
 /* =========================================================
@@ -1841,7 +1819,7 @@ button:disabled,
   .project-modal__media { min-height: 240px; max-height: 300px; }
 
   .avatar3d { --w: clamp(460px, 56vw, 680px); margin-left: 0; }
-  :root[data-theme="light"] .avatar3d { --w: clamp(320px, 48vw, 440px); }
+  :root[data-theme="light"] .avatar3d { --w: clamp(520px, 63vw, 769px); }
 }
 
 @media (max-width: 760px) {
@@ -1871,9 +1849,8 @@ button:disabled,
   }
   .hero { max-width: 100%; min-width: 0; width: 100%; }
   .hero__stage { align-self: auto; min-width: 0; width: 100%; padding: 0; margin-bottom: -52px; }
-  :root[data-theme="light"] .hero__stage { padding: 8px 0; margin-bottom: 0; }
   .avatar3d { --w: min(440px, 108vw); }
-  :root[data-theme="light"] .avatar3d { --w: min(360px, 88vw); margin: 0; }
+  :root[data-theme="light"] .avatar3d { --w: min(498px, 122vw); }
 
   .hero__title { font-size: clamp(2.25rem, 10vw, 3.4rem); }
   .hero__subtitle { max-width: 100%; }
