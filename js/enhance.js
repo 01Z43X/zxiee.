@@ -545,8 +545,12 @@
         if (soldTab) soldTab.click();
       });
       actionWrap.appendChild(soldBtn);
+    } else if (activeFilter === 'free') {
+      msg.textContent = 'Belum ada file Free Asset yang diunggah. Tambahkan file .rbxl/.rbxm/.zip lewat Pages CMS untuk muncul di sini.';
+    } else if (activeFilter === 'paid') {
+      msg.textContent = 'Belum ada Paid Asset pada etalase saat ini.';
     } else {
-      msg.textContent = 'Belum ada daftar map pada kategori ini.';
+      msg.textContent = 'Belum ada item etalase pada kategori ini.';
     }
 
     var resetBtn = doc.createElement('button');
@@ -594,35 +598,7 @@
     gridObserver.observe(projectsGrid, { childList: true, subtree: true });
   }
 
-  /* ---------------------------------------------------------
-     Modal link guard (disable empty href on private/joki projects)
-     --------------------------------------------------------- */
-  var modalLink = $('#modalLink');
-  if (modalLink && window.MutationObserver) {
-    var syncModalLink = function () {
-      var href = (modalLink.getAttribute('href') || '').trim();
-      var labelSpan = $('span', modalLink) || modalLink;
-      if (!href || href === '#' || href.indexOf('http') !== 0) {
-        if (modalLink.hasAttribute('href')) modalLink.removeAttribute('href');
-        modalLink.setAttribute('aria-disabled', 'true');
-        modalLink.setAttribute('tabindex', '-1');
-        modalLink.classList.add('lg-btn--disabled');
-        labelSpan.textContent = 'Proyek privat (klien)';
-      } else {
-        modalLink.setAttribute('aria-disabled', 'false');
-        modalLink.removeAttribute('tabindex');
-        modalLink.classList.remove('lg-btn--disabled');
-        labelSpan.textContent = 'Mainkan di Roblox';
-      }
-    };
-    var linkSyncing = false;
-    new MutationObserver(function () {
-      if (linkSyncing) return;
-      linkSyncing = true;
-      try { syncModalLink(); } finally { linkSyncing = false; }
-    }).observe(modalLink, { attributes: true, attributeFilter: ['href'] });
-    syncModalLink();
-  }
+  /* Modal link state is handled directly in main.js */
 
   /* ---------------------------------------------------------
      Contact form validation guard (prevents empty novalidate submit)
@@ -868,14 +844,16 @@
       { label: 'Beranda', hint: 'Bagian', run: function () { goTo('#home'); } },
       { label: 'Tentang', hint: 'Bagian', run: function () { goTo('#about'); } },
       { label: 'Skill', hint: 'Bagian', run: function () { goTo('#skills'); } },
-      { label: 'Karya', hint: 'Bagian', run: function () { goTo('#projects'); } },
+      { label: 'Etalase', hint: 'Bagian', keywords: 'karya jual map paid free asset', run: function () { goTo('#projects'); } },
       { label: 'Kontak', hint: 'Bagian', run: function () { goTo('#contact'); } },
       { label: 'Ganti tema (Terang / Gelap)', hint: 'Aksi', run: function () { if (themeToggle) themeToggle.click(); } },
       { label: 'Kembali ke atas', hint: 'Aksi', run: function () { window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }); } },
       { label: 'Salin email', hint: 'Aksi', run: function () { if (copyBtn) copyBtn.click(); } },
       { label: 'Dukungan QRIS Studio Fantasy', hint: 'Aksi', run: function () { if (qrisOpen) qrisOpen.click(); } },
+      { label: 'Chat WhatsApp (0858-2406-9760)', hint: 'Tautan', run: function () { window.open('https://wa.me/6285824069760', '_blank', 'noopener'); } },
+      { label: 'DM Discord', hint: 'Tautan', run: function () { window.open('https://discord.com/users/847183870789287966', '_blank', 'noopener'); } },
+      { label: 'Buka Instagram (@zxiee.store)', hint: 'Tautan', run: function () { window.open('https://www.instagram.com/zxiee.store/', '_blank', 'noopener'); } },
       { label: 'Buka GitHub', hint: 'Tautan', run: function () { window.open('https://github.com/01Z43X', '_blank', 'noopener'); } },
-      { label: 'Buka Discord', hint: 'Tautan', run: function () { window.open('https://discord.gg/k5sW2RhJUQ', '_blank', 'noopener'); } },
       { label: 'Buka profil Roblox', hint: 'Tautan', run: function () { window.open('https://www.roblox.com/id/users/2249908330/profile', '_blank', 'noopener'); } }
     ];
 

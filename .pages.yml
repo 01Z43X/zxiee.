@@ -13,6 +13,13 @@ media:
     extensions: [mp4, webm, mov]
     maxsize: 25MB
 
+  - name: assets
+    label: File Free Asset
+    input: files/assets
+    output: files/assets
+    extensions: [rbxl, rbxm, rbxmx, rbxlx, zip, rar, 7z, obj, fbx, png, jpg, webp]
+    maxsize: 50MB
+
 content:
   - name: about
     label: Statistik Tentang
@@ -60,13 +67,14 @@ content:
               creatable: true
               values:
                 - Dijual
+                - Gratis
                 - Terjual
                 - Rilis
                 - Joki
                 - Proses
                 - Selesai
           - name: price
-            label: Harga atau Harga Terjual (contoh Rp 350.000, kosongkan jika privat)
+            label: Harga atau Harga Terjual (contoh 50.000, kosongkan jika gratis/privat)
             type: string
           - name: category
             label: Kategori Tab
@@ -77,6 +85,8 @@ content:
               creatable: true
               values:
                 - Jual Map
+                - Paid Asset
+                - Free Asset
                 - Map Rilis
                 - Jasa Joki
                 - Building
@@ -93,6 +103,14 @@ content:
             type: file
             options:
               media: videos
+          - name: assetFile
+            label: Upload File Free Asset (.rbxl / .rbxm / .zip, untuk Free Asset)
+            type: file
+            options:
+              media: assets
+          - name: downloadUrl
+            label: Link Download Free Asset (jika pakai Google Drive / luar GitHub)
+            type: string
           - name: shortDesc
             label: Ringkasan Kartu
             type: text
